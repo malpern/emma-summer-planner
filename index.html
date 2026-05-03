@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Emma's Summer 2026 Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -790,12 +790,67 @@ body {
 @media(max-width:900px) {
   .buckets-grid { grid-template-columns:1fr; }
   .programs-grid { grid-template-columns:1fr; }
+  .scorecard-grid { grid-template-columns:1fr; }
+  .strat-grid { grid-template-columns:1fr; }
+  .intro-steps { flex-direction:column; }
 }
 @media(max-width:600px) {
   .header h1 { font-size:1.375rem; }
-  .header-inner { padding:1.5rem; }
-  .nav-tab { padding:0.4rem 0.75rem; font-size:0.75rem; }
+  .header-inner { padding:1.25rem; }
+  .header-sub { font-size:0.75rem; }
+  .nav { gap:0.25rem; overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; padding-bottom:0.25rem; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav-tab { padding:0.4rem 0.75rem; font-size:0.6875rem; flex-shrink:0; }
+  .main { padding:0.75rem 0.75rem 4rem; }
+  .filters { gap:0.25rem; }
+  .filter-btn { padding:0.3rem 0.625rem; font-size:0.6875rem; }
+  .search-input { width:100%; order:-1; }
+  .sort-select { font-size:0.6875rem; }
+  .perma-filters { overflow-x:auto; flex-wrap:nowrap; -webkit-overflow-scrolling:touch;
+    scrollbar-width:none; padding-bottom:0.25rem; }
+  .perma-filters::-webkit-scrollbar { display:none; }
+  .perma-pill { flex-shrink:0; }
+  .section-title { font-size:1rem; }
+  .intro { padding:1.25rem; }
+  .intro h2 { font-size:1.125rem; }
+  .intro-lead { font-size:0.8125rem; }
+  .intro-step { padding:0.75rem; }
+  .intro-step-title { font-size:0.75rem; }
+  .intro-step-desc { font-size:0.6875rem; }
+  .program-card { padding:1rem; }
+  .card-title { font-size:0.8125rem; }
+  .card-meta { font-size:0.6875rem; }
+  .card-desc { font-size:0.75rem; }
+  .cal-grid { font-size:0.5rem; }
+  .cal-day { min-height:3rem; padding:0.15rem; }
+  .cal-day-num { font-size:0.5625rem; }
+  .cal-event { font-size:0.45rem; min-height:0.625rem; padding:0.1rem 0.15rem; }
+  .cal-event .cal-ev-remove { width:0.625rem; height:0.625rem; font-size:0.4rem; }
+  .cal-month-header { font-size:0.875rem; }
+  .cal-dow { font-size:0.5rem; padding:0.25rem; }
+  .cal-legend { font-size:0.625rem; gap:0.375rem; }
+  .drop-bar-inner { gap:0.375rem; padding:0 0.75rem 0.75rem; }
+  .drop-zone { padding:0.75rem 0.5rem; border-radius:0.75rem; }
+  .drop-zone-label { font-size:0.75rem; }
+  .drop-zone-sub { font-size:0.5625rem; }
+  .bucket { padding:0.875rem; }
+  .bucket-item { font-size:0.6875rem; padding:0.375rem 0.5rem; }
+  .scorecard { padding:1rem; }
+  .checklist { padding:1rem; }
+  .detail-panel { width:100vw; max-width:100vw; }
+  .panel-header { padding:1.25rem; }
+  .panel-title { font-size:1.0625rem; }
+  .panel-body { padding:1.25rem; }
+  .panel-footer { padding:0.75rem 1.25rem; }
+  .panel-meta-grid { grid-template-columns:1fr 1fr; gap:0.375rem; }
+  .card-conflict-tip { left:auto; right:0; transform:none; }
+  .card-conflict-tip::after { left:auto; right:0.75rem; }
 }
+/* Touch devices */
+.is-touch .program-card { cursor:pointer; -webkit-user-drag:none; }
+.is-touch .drop-bar { display:none !important; }
+.is-touch .bucket-item { cursor:default; }
 </style>
 </head>
 <body>
@@ -2127,6 +2182,21 @@ document.getElementById('restoreToggle').addEventListener('click', () => {
   state.showDismissed = !state.showDismissed;
   renderBrowse();
 });
+
+// ===== MOBILE TOUCH =====
+const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+if (isTouchDevice) {
+  document.body.classList.add('is-touch');
+  // Swipe-to-close detail panel
+  let touchStartX = 0;
+  document.getElementById('detailPanel').addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  document.getElementById('detailPanel').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (dx > 80) closePanel();
+  }, { passive: true });
+}
 
 // ===== INIT =====
 loadState();
