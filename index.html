@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emma's Summer 2026 Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --bg-alt: #f2f5f5;
+  --card: #ffffff;
+  --primary: #163036;
+  --primary-mid: #26525c;
+  --primary-light: #357482;
+  --accent: #c0ff94;
+  --accent-hover: #a3e87a;
+  --accent-dim: #e8f5dd;
+  --muted: #a0b3b7;
+  --muted-light: #c8d3d6;
+  --muted-lighter: #d7dfe1;
+  --text: #163036;
+  --text-secondary: #6b7c80;
+  --border: #e4eaeb;
+  --shadow: 0 9px 17px rgba(0,0,0,0.09);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+  --radius: 1.25rem;
+  --radius-sm: 0.875rem;
+  --radius-pill: 4.375rem;
+  --warn: #e67e22;
+  --warn-bg: #fef3e2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.topo-bg {
+  position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cg fill='none' stroke='%23163036' stroke-width='1.2'%3E%3Cellipse cx='300' cy='300' rx='280' ry='260'/%3E%3Cellipse cx='310' cy='290' rx='240' ry='220'/%3E%3Cellipse cx='320' cy='280' rx='200' ry='180'/%3E%3Cellipse cx='315' cy='275' rx='160' ry='140'/%3E%3Cellipse cx='305' cy='270' rx='120' ry='105'/%3E%3Cellipse cx='300' cy='268' rx='85' ry='72'/%3E%3Cellipse cx='298' cy='265' rx='50' ry='42'/%3E%3Cellipse cx='150' cy='480' rx='140' ry='110'/%3E%3Cellipse cx='155' cy='475' rx='100' ry='78'/%3E%3Cellipse cx='158' cy='472' rx='62' ry='48'/%3E%3Cellipse cx='500' cy='120' rx='120' ry='100'/%3E%3Cellipse cx='505' cy='118' rx='80' ry='65'/%3E%3Cellipse cx='508' cy='115' rx='42' ry='32'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:600px;
+}
+.page-wrap { position:relative; z-index:1; }
+
+/* ===== HEADER ===== */
+.header { padding:0.75rem; }
+.header-inner {
+  background:var(--primary); border-radius:var(--radius); padding:2.5rem 3rem;
+  position:relative; overflow:hidden;
+}
+.header-glow {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 80% at 50% 0%,rgba(255,255,255,0.08) 0%,rgba(255,255,255,0.03) 40%,transparent 80%);
+}
+.header-topo {
+  position:absolute; inset:0; opacity:0.05; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cg fill='none' stroke='white' stroke-width='1'%3E%3Cellipse cx='400' cy='200' rx='380' ry='180'/%3E%3Cellipse cx='410' cy='195' rx='320' ry='150'/%3E%3Cellipse cx='420' cy='190' rx='260' ry='120'/%3E%3Cellipse cx='415' cy='188' rx='200' ry='92'/%3E%3Cellipse cx='405' cy='185' rx='140' ry='65'/%3E%3Cellipse cx='400' cy='183' rx='85' ry='40'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:800px 400px; background-position:center;
+}
+.header-content { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; }
+.header h1 { font-size:1.75rem; font-weight:700; letter-spacing:-0.1rem; color:white; }
+.header h1 span { color:var(--accent); }
+.header-sub { color:rgba(255,255,255,0.6); font-size:0.875rem; font-weight:500; margin-top:0.125rem; }
+
+/* ===== NAV ===== */
+.nav { max-width:1200px; margin:1rem auto 0; padding:0 1.25rem; display:flex; gap:0.375rem; flex-wrap:wrap; }
+.nav-tab {
+  background:var(--bg-alt); border:1px solid var(--border); padding:0.5rem 1.125rem;
+  border-radius:var(--radius-pill); cursor:pointer; font-size:0.8125rem; font-weight:600;
+  color:var(--text-secondary); transition:all 0.15s; font-family:inherit; letter-spacing:-0.02rem;
+  display:flex; align-items:center; gap:0.4rem;
+}
+.nav-tab:hover { border-color:var(--muted); color:var(--primary); }
+.nav-tab.active { background:var(--primary-mid); color:white; border-color:var(--primary-mid); }
+.nav-tab svg { width:0.875rem; height:0.875rem; flex-shrink:0; }
+.tab-count {
+  background:rgba(0,0,0,0.08); padding:0.075rem 0.4rem; border-radius:1rem;
+  font-size:0.625rem; font-weight:800;
+}
+.nav-tab.active .tab-count { background:rgba(255,255,255,0.2); }
+
+/* ===== MAIN ===== */
+.main { max-width:1200px; margin:0 auto; padding:1.25rem 1.25rem 4rem; }
+.section { display:none; }
+.section.active { display:block; }
+.section-title { font-size:1.25rem; font-weight:700; letter-spacing:-0.08rem; color:var(--primary-mid); margin-bottom:1rem; }
+.section-title span { color:var(--primary-light); }
+
+/* ===== FILTERS ===== */
+.filters { display:flex; gap:0.375rem; margin-bottom:0.75rem; flex-wrap:wrap; align-items:center; }
+.filter-btn {
+  padding:0.375rem 0.875rem; border-radius:var(--radius-pill); border:1px solid var(--border);
+  background:white; font-size:0.75rem; font-weight:600; cursor:pointer; transition:all 0.15s;
+  color:var(--text-secondary); font-family:inherit; letter-spacing:-0.01rem;
+}
+.filter-btn:hover { border-color:var(--primary-light); color:var(--primary); }
+.filter-btn.active { background:var(--primary-mid); color:white; border-color:var(--primary-mid); }
+.search-input {
+  padding:0.375rem 0.875rem; border-radius:var(--radius-pill); border:1px solid var(--border);
+  font-size:0.8125rem; font-weight:500; outline:none; width:13rem; font-family:inherit;
+  color:var(--text); letter-spacing:-0.02rem;
+}
+.search-input:focus { border-color:var(--primary-light); }
+.search-input::placeholder { color:var(--muted); }
+.sort-select {
+  padding:0.375rem 0.625rem; border-radius:0.5rem; border:1px solid var(--border);
+  font-size:0.75rem; font-weight:600; font-family:inherit; color:var(--primary-mid);
+  cursor:pointer; background:white;
+}
+
+/* ===== PERMA FILTER ===== */
+.perma-filters { display:flex; gap:0.375rem; margin-bottom:1rem; flex-wrap:wrap; }
+.perma-pill {
+  padding:0.3rem 0.75rem; border-radius:var(--radius-pill); font-size:0.6875rem; font-weight:800;
+  cursor:pointer; transition:all 0.15s; border:1.5px solid var(--border); background:white;
+  color:var(--text-secondary); letter-spacing:0.02rem;
+}
+.perma-pill:hover { border-color:var(--primary-light); }
+.perma-pill.active { border-color:var(--primary); background:var(--primary); color:white; }
+
+/* ===== PROGRAM CARDS ===== */
+.programs-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:0.875rem;
+}
+.program-card {
+  background:var(--card); border-radius:var(--radius-sm); padding:1.25rem;
+  border:1px solid var(--border); transition:all 0.2s; cursor:grab; position:relative;
+  display:flex; flex-direction:column;
+}
+.program-card { animation:cardIn 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+.program-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+.card-note-dot {
+  display:inline-block; width:0.375rem; height:0.375rem; border-radius:50%;
+  background:var(--primary-light); margin-left:0.375rem; vertical-align:middle;
+}
+.card-conflict-wrap {
+  position:relative; display:inline-flex; align-items:center; margin-left:0.375rem;
+  vertical-align:middle;
+}
+.card-conflict-icon {
+  width:1.125rem; height:1.125rem; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; cursor:default; flex-shrink:0;
+}
+.card-conflict-icon.ctx-school { background:#fff3e0; }
+.card-conflict-icon.ctx-volleyball { background:#fce4ec; }
+.card-conflict-icon.ctx-family { background:#e8eaf6; }
+.card-conflict-icon.ctx-milestone { background:#e8f5e9; }
+.card-conflict-icon svg { width:0.625rem; height:0.625rem; }
+.card-conflict-tip {
+  display:none; position:absolute; bottom:calc(100% + 0.375rem); left:50%;
+  transform:translateX(-50%); background:var(--primary); color:white;
+  font-size:0.6875rem; font-weight:600; padding:0.375rem 0.625rem;
+  border-radius:0.375rem; z-index:50; width:15rem;
+  box-shadow:0 4px 12px rgba(0,0,0,0.2); letter-spacing:-0.01rem;
+  pointer-events:none;
+}
+.card-conflict-tip::after {
+  content:''; position:absolute; top:100%; left:50%; transform:translateX(-50%);
+  border:4px solid transparent; border-top-color:var(--primary);
+}
+.card-conflict-wrap:hover .card-conflict-tip { display:block; }
+@keyframes cardIn {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.program-card.dragging { opacity:0.4; }
+.program-card.in-bucket { border-color:var(--accent-hover); background:linear-gradient(135deg,#f8fdf4,white); }
+.program-card.dismissed { opacity:0.5; border-style:dashed; }
+.card-top { display:flex; align-items:flex-start; gap:0.625rem; margin-bottom:0.5rem; }
+.card-dot {
+  width:0.5rem; height:0.5rem; border-radius:50%; margin-top:0.4rem; flex-shrink:0;
+}
+.dot-academic { background:#7b8cf0; }
+.dot-stem { background:#3dba78; }
+.dot-arts { background:#c77ddb; }
+.dot-volunteer { background:#4dbaa8; }
+.dot-job { background:#d4a03c; }
+.dot-sports { background:#db6b6b; }
+.dot-civic { background:#5ba8d4; }
+.card-title-wrap { flex:1; min-width:0; }
+.card-title {
+  font-size:0.9375rem; font-weight:600; letter-spacing:-0.03rem; color:var(--primary); line-height:1.3;
+}
+.card-cat {
+  display:inline-block; font-size:0.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:0.05rem; padding:0.15rem 0.5rem; border-radius:var(--radius-pill);
+  background:var(--bg-alt); color:var(--primary-mid); margin-top:0.25rem;
+}
+.card-meta {
+  font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.375rem; letter-spacing:-0.01rem;
+  display:flex; gap:0.75rem; flex-wrap:wrap;
+}
+.card-desc {
+  font-size:0.8125rem; color:var(--text-secondary); line-height:1.45; letter-spacing:-0.02rem;
+  margin-bottom:0.625rem;
+}
+.card-tags { display:flex; flex-wrap:wrap; gap:0.2rem; margin-bottom:0.625rem; flex:1; }
+.tag {
+  padding:0.1rem 0.4rem; border-radius:0.3rem; font-size:0.625rem; font-weight:700;
+  background:var(--bg-alt); color:var(--primary-mid); letter-spacing:0.01rem;
+}
+.card-footer {
+  display:flex; justify-content:space-between; align-items:center; gap:0.5rem;
+  padding-top:0.625rem; border-top:1px solid var(--border);
+}
+.card-actions { display:flex; gap:0.25rem; }
+.card-btn {
+  border:none; padding:0.3rem 0.75rem; border-radius:var(--radius-pill);
+  font-size:0.6875rem; font-weight:700; cursor:pointer; transition:all 0.15s;
+  font-family:inherit; letter-spacing:-0.01rem;
+}
+.btn-save { background:var(--bg-alt); color:var(--primary-mid); }
+.btn-save:hover { background:var(--accent); color:var(--primary); }
+.btn-save.active { background:var(--accent); color:var(--primary); }
+.btn-bucket {
+  background:var(--primary-mid); color:white; position:relative;
+}
+.btn-bucket:hover { background:var(--primary-light); }
+.btn-bucket-menu {
+  position:absolute; top:100%; left:0; margin-top:0.25rem; background:white;
+  border:1px solid var(--border); border-radius:0.5rem; box-shadow:var(--shadow);
+  z-index:100; min-width:9rem; overflow:hidden;
+}
+.btn-bucket-option {
+  display:block; width:100%; text-align:left; padding:0.5rem 0.75rem;
+  font-size:0.75rem; font-weight:600; border:none; background:none;
+  cursor:pointer; font-family:inherit; color:var(--primary);
+}
+.btn-bucket-option:hover { background:var(--bg-alt); }
+.btn-dismiss { background:var(--bg-alt); color:var(--muted); }
+.btn-dismiss:hover { background:var(--muted-lighter); color:var(--primary); }
+.card-link {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:1.5rem; height:1.5rem; border-radius:50%; background:var(--bg-alt);
+  color:var(--primary-light); text-decoration:none; transition:all 0.15s; flex-shrink:0;
+}
+.card-link:hover { background:var(--primary-light); color:white; }
+.card-link svg { width:0.75rem; height:0.75rem; }
+.star-badge { color:var(--accent-hover); font-weight:800; margin-left:0.25rem; }
+
+/* ===== BUCKETS (Schedule Tab) ===== */
+.buckets-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.875rem; margin-bottom:1.5rem; }
+.bucket {
+  background:var(--primary); border-radius:var(--radius); padding:1.25rem;
+  min-height:14rem; position:relative; overflow:hidden;
+}
+.bucket::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(50% 80% at 50% 0%,rgba(255,255,255,0.07) 0%,transparent 70%);
+}
+.bucket-title {
+  font-size:0.875rem; font-weight:600; color:var(--accent); letter-spacing:-0.02rem;
+  margin-bottom:0.75rem; position:relative; z-index:1;
+  padding-bottom:0.5rem; border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.bucket-items {
+  position:relative; z-index:1; display:flex; flex-direction:column; gap:0.375rem;
+  min-height:6rem;
+}
+.bucket-items.drag-over { background:rgba(192,255,148,0.08); border-radius:0.5rem; }
+.bucket-item {
+  display:flex; align-items:center; gap:0.5rem; padding:0.5rem 0.625rem;
+  background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.06);
+  border-radius:0.5rem; font-size:0.75rem; font-weight:600; color:white;
+  letter-spacing:-0.02rem; cursor:grab;
+}
+.bucket-item .item-dot { width:0.4rem; height:0.4rem; border-radius:50%; flex-shrink:0; }
+.bucket-item .item-name { flex:1; }
+.bucket-item .item-remove {
+  background:none; border:none; color:rgba(255,255,255,0.35); cursor:pointer;
+  font-size:0.75rem; padding:0 0.25rem;
+}
+.bucket-item .item-remove:hover { color:white; }
+.bucket-empty {
+  border:1px dashed rgba(255,255,255,0.12); border-radius:0.5rem; padding:1.25rem;
+  text-align:center; color:rgba(255,255,255,0.3); font-size:0.75rem; font-weight:500;
+}
+
+/* ===== SCORECARD ===== */
+.scorecard {
+  background:var(--bg-alt); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem;
+}
+.scorecard-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+.score-block h4 {
+  font-size:0.6875rem; font-weight:800; text-transform:uppercase; letter-spacing:0.04rem;
+  color:var(--text-secondary); margin-bottom:0.5rem;
+}
+.perma-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.375rem; }
+.perma-label { font-size:0.75rem; font-weight:600; color:var(--primary); width:6rem; }
+.perma-track { flex:1; height:0.3rem; background:var(--muted-lighter); border-radius:2px; overflow:hidden; }
+.perma-fill { height:100%; background:var(--primary-mid); border-radius:2px; transition:width 0.3s; }
+.perma-val { font-size:0.6875rem; font-weight:700; color:var(--primary); width:1.25rem; text-align:right; }
+.nutrient-list { display:flex; flex-direction:column; gap:0.3rem; }
+.nutrient-row { display:flex; align-items:center; gap:0.375rem; font-size:0.75rem; font-weight:500; color:var(--primary); }
+.nutrient-check {
+  width:0.875rem; height:0.875rem; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; flex-shrink:0;
+}
+.nutrient-check.filled { background:var(--accent); }
+.nutrient-check.empty { background:var(--muted-lighter); }
+.nutrient-check svg { width:0.5rem; height:0.5rem; }
+.mix-row { display:flex; align-items:center; gap:0.375rem; font-size:0.75rem; font-weight:500; color:var(--primary); margin-bottom:0.3rem; }
+
+/* ===== WARNINGS ===== */
+.warnings { margin-bottom:1.5rem; }
+.warning-item {
+  display:flex; align-items:flex-start; gap:0.5rem; padding:0.625rem 0.875rem;
+  background:var(--warn-bg); border-radius:0.5rem; margin-bottom:0.375rem;
+  font-size:0.8125rem; font-weight:500; color:#8b5c14; letter-spacing:-0.02rem;
+}
+.warning-icon { flex-shrink:0; margin-top:0.1rem; }
+.tip-item {
+  display:flex; align-items:flex-start; gap:0.5rem; padding:0.625rem 0.875rem;
+  background:#e8f5dd; border-radius:0.5rem; margin-bottom:0.375rem;
+  font-size:0.8125rem; font-weight:500; color:#2d5a1e; letter-spacing:-0.02rem;
+}
+
+/* ===== STRATEGY CARDS ===== */
+.strat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0.875rem; }
+.strat-card {
+  background:var(--bg-alt); border-radius:var(--radius); padding:1.5rem; position:relative; overflow:hidden;
+}
+.strat-card.dark { background:var(--primary); color:white; }
+.strat-card.dark::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 80% at 80% 20%,rgba(255,255,255,0.06) 0%,transparent 70%);
+}
+.strat-card h3 {
+  font-size:0.9375rem; font-weight:600; letter-spacing:-0.03rem; margin-bottom:0.75rem;
+  color:var(--primary-mid); display:flex; align-items:center; gap:0.5rem;
+}
+.strat-card.dark h3 { color:var(--accent); }
+.strat-icon {
+  width:1.75rem; height:1.75rem; border-radius:50%; background:var(--primary);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.strat-card.dark .strat-icon { background:rgba(255,255,255,0.1); }
+.strat-icon svg { width:0.875rem; height:0.875rem; }
+.strat-card p,.strat-card li { font-size:0.8125rem; color:var(--text-secondary); line-height:1.5; letter-spacing:-0.02rem; }
+.strat-card.dark p,.strat-card.dark li { color:rgba(255,255,255,0.7); }
+.strat-card ul,.strat-card ol { padding-left:1.125rem; }
+.strat-card li { margin-bottom:0.25rem; }
+.strat-card strong { color:var(--primary); font-weight:600; }
+.strat-card.dark strong { color:var(--accent); }
+
+/* ===== CHECKLIST ===== */
+.checklist { background:var(--bg-alt); border-radius:var(--radius); padding:1.5rem; }
+.checklist h3 {
+  font-size:0.9375rem; font-weight:600; letter-spacing:-0.02rem; color:var(--primary-mid);
+  margin-bottom:1rem;
+}
+.check-item {
+  display:flex; align-items:center; gap:0.625rem; padding:0.5rem 0;
+  border-bottom:1px solid var(--border); font-size:0.8125rem;
+}
+.check-item:last-child { border-bottom:none; }
+.check-item input[type="checkbox"] { width:1rem; height:1rem; accent-color:var(--primary-mid); cursor:pointer; flex-shrink:0; }
+.check-item.done label { text-decoration:line-through; color:var(--muted); }
+.check-item label { cursor:pointer; flex:1; color:var(--primary); font-weight:500; }
+.check-deadline {
+  font-size:0.625rem; font-weight:800; color:#b45309; background:#fef3c7;
+  padding:0.1rem 0.4rem; border-radius:1rem;
+}
+
+/* ===== CALENDAR ===== */
+.cal-month { margin-bottom:1.5rem; }
+.cal-month-header {
+  font-size:1rem; font-weight:700; letter-spacing:-0.04rem; color:var(--primary-mid);
+  margin-bottom:0.5rem; padding-bottom:0.375rem; border-bottom:2px solid var(--border);
+}
+.cal-grid {
+  display:grid; grid-template-columns:repeat(7,1fr); gap:1px; background:var(--border);
+  border-radius:var(--radius-sm); overflow:hidden;
+}
+.cal-dow {
+  background:var(--primary); color:rgba(255,255,255,0.6); font-size:0.625rem; font-weight:800;
+  text-transform:uppercase; letter-spacing:0.05rem; text-align:center; padding:0.375rem;
+}
+.cal-day {
+  background:var(--card); min-height:4.5rem; padding:0.25rem; position:relative;
+  vertical-align:top;
+}
+.cal-day.outside { background:var(--bg-alt); opacity:0.4; }
+.cal-day-num {
+  font-size:0.6875rem; font-weight:700; color:var(--text-secondary);
+  padding:0.125rem 0.25rem; line-height:1;
+}
+.cal-day.today .cal-day-num {
+  background:var(--accent); color:var(--primary); border-radius:50%;
+  width:1.25rem; height:1.25rem; display:flex; align-items:center; justify-content:center;
+}
+.cal-events { display:flex; flex-direction:column; gap:1px; margin-top:0.125rem; }
+.cal-event {
+  font-size:0.5625rem; font-weight:700; letter-spacing:-0.01rem;
+  padding:0.15rem 0.25rem; border-radius:0.2rem; line-height:1.3;
+  min-height:0.875rem;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  cursor:pointer; position:relative; transition:opacity 0.15s;
+  display:flex; align-items:center;
+}
+.cal-event:hover { opacity:0.85; }
+.cal-ev-text { overflow:hidden; text-overflow:ellipsis; }
+.cal-event .cal-ev-remove {
+  display:none; position:absolute; right:0.125rem; top:50%; transform:translateY(-50%);
+  background:rgba(0,0,0,0.35); color:white; border:none; cursor:pointer;
+  font-size:0.5625rem; width:0.875rem; height:0.875rem; border-radius:50%;
+  align-items:center; justify-content:center; line-height:1;
+}
+.cal-event:hover .cal-ev-remove { display:flex; }
+.cal-event-academic { background:#e0e4fb; color:#4338ca; }
+.cal-event-stem { background:#d4f0e0; color:#0f6b3a; }
+.cal-event-arts { background:#f0e0f5; color:#7e22ce; }
+.cal-event-volunteer { background:#d4ede8; color:#0f6b5e; }
+.cal-event-job { background:#f5ecd4; color:#8b6914; }
+.cal-event-sports { background:#f5d8d8; color:#a12020; }
+.cal-event-civic { background:#d4e6f0; color:#1a5f8a; }
+.cal-event-context {
+  background:#f0f0f0; color:#777; font-style:italic; opacity:0.85;
+  border-left:2px solid transparent; min-height:0.75rem; font-weight:600;
+}
+.cal-event-context.ctx-school { background:#fff3e0; color:#bf6c00; border-left-color:#f5a623; }
+.cal-event-context.ctx-volleyball { background:#fce4ec; color:#ad1457; border-left-color:#e91e63; }
+.cal-event-context.ctx-family { background:#e8eaf6; color:#3949ab; border-left-color:#5c6bc0; }
+.cal-event-context.ctx-milestone { background:#e8f5e9; color:#2e7d32; border-left-color:#66bb6a; }
+.cal-event.conflict {
+  border-left:3px solid #e74c3c;
+}
+.cal-conflict-dot {
+  display:inline-block; width:0.375rem; height:0.375rem; border-radius:50%;
+  background:#e74c3c; margin-right:0.2rem; vertical-align:middle;
+  animation:conflictBlink 1.5s ease-in-out infinite;
+}
+@keyframes conflictBlink {
+  0%,100% { opacity:1; } 50% { opacity:0.3; }
+}
+.cal-day.has-conflict { background:#fef2f2; }
+.cal-legend {
+  display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.75rem;
+}
+.cal-legend-item {
+  display:flex; align-items:center; gap:0.3rem; font-size:0.6875rem;
+  font-weight:600; color:var(--text-secondary);
+}
+.cal-legend-dot {
+  width:0.5rem; height:0.5rem; border-radius:0.15rem;
+}
+
+/* ===== DETAIL PANEL ===== */
+.panel-overlay {
+  position:fixed; inset:0; z-index:800; background:rgba(22,48,54,0.4);
+  backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity 0.25s;
+}
+.panel-overlay.open { opacity:1; pointer-events:auto; }
+.detail-panel {
+  position:fixed; top:0; right:0; bottom:0; z-index:810; width:28rem; max-width:92vw;
+  background:var(--card); box-shadow:-10px 0 40px rgba(0,0,0,0.12);
+  transform:translateX(100%); transition:transform 0.3s cubic-bezier(0.16,1,0.3,1);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+.detail-panel.open { transform:translateX(0); }
+.panel-header {
+  background:var(--primary); padding:1.5rem 1.75rem; position:relative; overflow:hidden; flex-shrink:0;
+}
+.panel-header::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 90% at 70% 10%,rgba(255,255,255,0.07) 0%,transparent 70%);
+}
+.panel-header-content { position:relative; z-index:1; }
+.panel-close {
+  position:absolute; top:1rem; right:1rem; z-index:2; background:none; border:none;
+  color:rgba(255,255,255,0.4); cursor:pointer; padding:0.25rem; transition:color 0.15s;
+}
+.panel-close:hover { color:white; }
+.panel-title {
+  font-size:1.25rem; font-weight:700; color:white; letter-spacing:-0.06rem;
+  line-height:1.3; padding-right:2rem;
+}
+.panel-title .star-badge { color:var(--accent-hover); }
+.panel-cat-badge {
+  display:inline-block; font-size:0.5625rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:0.05rem; padding:0.2rem 0.625rem; border-radius:var(--radius-pill);
+  background:rgba(255,255,255,0.1); color:var(--accent); margin-top:0.5rem;
+}
+.panel-body { flex:1; overflow-y:auto; padding:1.5rem 1.75rem; }
+.panel-section { margin-bottom:1.25rem; }
+.panel-section-title {
+  font-size:0.6875rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05rem;
+  color:var(--text-secondary); margin-bottom:0.5rem;
+}
+.panel-meta-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;
+}
+.panel-meta-item {
+  background:var(--bg-alt); border-radius:0.5rem; padding:0.625rem 0.75rem;
+}
+.panel-meta-label {
+  font-size:0.625rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04rem;
+  color:var(--text-secondary); margin-bottom:0.125rem;
+}
+.panel-meta-value { font-size:0.875rem; font-weight:600; color:var(--primary); letter-spacing:-0.02rem; }
+.panel-desc {
+  font-size:0.9375rem; color:var(--text-secondary); line-height:1.6; letter-spacing:-0.02rem;
+}
+.panel-tags { display:flex; flex-wrap:wrap; gap:0.375rem; }
+.panel-tag {
+  padding:0.25rem 0.625rem; border-radius:0.375rem; font-size:0.75rem; font-weight:600;
+  background:var(--bg-alt); color:var(--primary-mid);
+}
+.panel-tag-label {
+  font-size:0.625rem; font-weight:700; color:var(--text-secondary); text-transform:uppercase;
+  letter-spacing:0.03rem; display:block; margin-bottom:0.125rem;
+}
+.panel-perma-row {
+  display:flex; align-items:center; gap:0.5rem; margin-bottom:0.375rem;
+}
+.panel-perma-letter {
+  width:1.5rem; height:1.5rem; border-radius:50%; background:var(--bg-alt);
+  display:flex; align-items:center; justify-content:center;
+  font-size:0.6875rem; font-weight:800; color:var(--primary); flex-shrink:0;
+}
+.panel-perma-text { font-size:0.8125rem; font-weight:500; color:var(--primary); }
+.panel-fit {
+  background:var(--accent-dim); border-radius:0.5rem; padding:0.75rem 1rem;
+  font-size:0.8125rem; font-weight:600; color:#2d5a1e; letter-spacing:-0.02rem;
+  display:flex; align-items:center; gap:0.5rem;
+}
+.panel-fit svg { flex-shrink:0; }
+.panel-notes textarea {
+  width:100%; border:1px solid var(--border); border-radius:0.5rem; padding:0.625rem 0.75rem;
+  font-family:inherit; font-size:0.8125rem; resize:vertical; min-height:4rem;
+  color:var(--text); outline:none; transition:border 0.15s;
+}
+.panel-notes textarea:focus { border-color:var(--primary-light); }
+.panel-notes textarea::placeholder { color:var(--muted); }
+.panel-footer {
+  padding:1rem 1.75rem; border-top:1px solid var(--border); flex-shrink:0;
+  display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;
+}
+.panel-footer-row {
+  display:flex; gap:0.5rem; width:100%;
+}
+.panel-add-btn {
+  flex:1; padding:0.625rem; border-radius:var(--radius-pill); border:none;
+  background:var(--primary-mid); color:white; font-size:0.875rem; font-weight:700;
+  font-family:inherit; cursor:pointer; transition:background 0.15s; letter-spacing:-0.02rem;
+}
+.panel-add-btn:hover { background:var(--primary-light); }
+.panel-add-btn.added { background:var(--accent); color:var(--primary); }
+.panel-remove-btn {
+  padding:0.625rem 1.25rem; border-radius:var(--radius-pill); border:1px solid #e4eaeb;
+  background:white; color:#c0392b; font-size:0.8125rem; font-weight:700;
+  font-family:inherit; cursor:pointer; transition:all 0.15s; letter-spacing:-0.02rem;
+}
+.panel-remove-btn:hover { background:#fdecea; border-color:#f5c6cb; }
+.panel-visit-btn {
+  padding:0.625rem 1.25rem; border-radius:var(--radius-pill); border:2px solid var(--primary-mid);
+  background:white; color:var(--primary-mid); font-size:0.875rem; font-weight:700;
+  font-family:inherit; cursor:pointer; transition:all 0.15s; text-decoration:none;
+  display:inline-flex; align-items:center; gap:0.375rem; letter-spacing:-0.02rem;
+}
+.panel-visit-btn:hover { background:var(--primary-mid); color:white; }
+.panel-visit-btn:hover svg path { stroke:white; }
+
+/* ===== CONFLICT HIGHLIGHT ===== */
+.bucket.has-conflict { border:2px solid #e74c3c; }
+.bucket.has-conflict .bucket-title { color:#ff6b6b; }
+.bucket-item.conflict {
+  border-color:#e74c3c; background:rgba(231,76,60,0.15);
+  animation:conflictPulse 1.5s ease-in-out 3;
+}
+@keyframes conflictPulse {
+  0%,100% { background:rgba(231,76,60,0.15); }
+  50% { background:rgba(231,76,60,0.25); }
+}
+.conflict-banner {
+  background:#fdecea; border:1px solid #f5c6cb; border-radius:0.5rem;
+  padding:0.5rem 0.75rem; margin-bottom:0.625rem; font-size:0.75rem;
+  font-weight:600; color:#a94442; letter-spacing:-0.02rem;
+  display:flex; align-items:center; gap:0.375rem;
+  position:relative; z-index:1;
+}
+.conflict-banner svg { flex-shrink:0; }
+
+/* ===== DRAG DROP BAR ===== */
+.drop-bar {
+  position:fixed; bottom:0; left:0; right:0; z-index:900;
+  transform:translateY(100%); transition:transform 0.25s cubic-bezier(0.16,1,0.3,1);
+  pointer-events:none;
+}
+.drop-bar.visible { transform:translateY(0); pointer-events:auto; }
+.drop-bar-inner {
+  max-width:1200px; margin:0 auto; padding:0 1.25rem 1.25rem;
+  display:flex; gap:0.625rem;
+}
+.drop-zone {
+  flex:1; background:var(--primary); border-radius:var(--radius);
+  padding:1.25rem; text-align:center; position:relative; overflow:hidden;
+  border:2px dashed rgba(192,255,148,0.3); transition:all 0.15s;
+}
+.drop-zone::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(50% 80% at 50% 0%,rgba(255,255,255,0.06) 0%,transparent 70%);
+}
+.drop-zone-label {
+  font-size:0.875rem; font-weight:700; color:var(--accent); letter-spacing:-0.02rem;
+  position:relative; z-index:1;
+}
+.drop-zone-sub {
+  font-size:0.6875rem; font-weight:500; color:rgba(255,255,255,0.4);
+  margin-top:0.125rem; position:relative; z-index:1;
+}
+.drop-zone-count {
+  display:inline-flex; align-items:center; justify-content:center;
+  width:1.25rem; height:1.25rem; border-radius:50%; font-size:0.625rem;
+  font-weight:800; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.5);
+  margin-left:0.375rem; vertical-align:middle;
+}
+.drop-zone.drag-hover {
+  border-color:var(--accent); background:#1a3d44;
+  box-shadow:0 0 30px rgba(192,255,148,0.15);
+}
+.drop-zone.drag-hover .drop-zone-label { color:white; }
+.drop-zone.drag-hover .drop-zone-sub { color:rgba(255,255,255,0.7); }
+.drop-zone.disabled {
+  opacity:0.25; pointer-events:none; border-color:transparent;
+}
+.drop-zone.disabled .drop-zone-label { color:rgba(255,255,255,0.3); }
+.drop-zone.disabled .drop-zone-sub { display:none; }
+.drop-zone.drop-success {
+  animation:dropPulse 0.5s cubic-bezier(0.16,1,0.3,1);
+}
+@keyframes dropPulse {
+  0% { transform:scale(1); }
+  30% { transform:scale(1.06); box-shadow:0 0 40px rgba(192,255,148,0.3); }
+  100% { transform:scale(1); box-shadow:none; }
+}
+.drop-ghost {
+  position:fixed; z-index:950; pointer-events:none;
+  background:var(--primary-mid); color:white; font-size:0.75rem; font-weight:700;
+  padding:0.375rem 0.875rem; border-radius:var(--radius-pill);
+  letter-spacing:-0.02rem; white-space:nowrap;
+  transition:all 0.4s cubic-bezier(0.16,1,0.3,1);
+  box-shadow:0 4px 16px rgba(22,48,54,0.25);
+}
+.drop-ghost.flying {
+  transform:scale(0.5);
+  opacity:0;
+}
+
+/* Spanning indicator in buckets */
+.bucket-item .span-badge {
+  font-size:0.5625rem; font-weight:800; letter-spacing:0.03rem; text-transform:uppercase;
+  background:rgba(192,255,148,0.15); color:var(--accent); padding:0.1rem 0.35rem;
+  border-radius:0.25rem; white-space:nowrap;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position:fixed; bottom:1.25rem; right:1.25rem; background:var(--primary); color:white;
+  padding:0.625rem 1.25rem; border-radius:var(--radius-pill); font-size:0.8125rem; font-weight:600;
+  transform:translateY(5rem); opacity:0; transition:all 0.3s; z-index:1000;
+  letter-spacing:-0.02rem; box-shadow:0 10px 30px rgba(22,48,54,0.3);
+}
+.toast.show { transform:translateY(0); opacity:1; }
+.toast-undo {
+  background:none; border:none; color:var(--accent); font-weight:700; font-family:inherit;
+  font-size:0.8125rem; cursor:pointer; margin-left:0.75rem; text-decoration:underline;
+}
+.restore-bar {
+  display:flex; align-items:center; justify-content:center; gap:0.5rem;
+  padding:0.5rem; margin-bottom:0.75rem;
+}
+.restore-btn {
+  background:none; border:1px solid var(--border); border-radius:var(--radius-pill);
+  padding:0.3rem 0.875rem; font-size:0.75rem; font-weight:600; color:var(--text-secondary);
+  cursor:pointer; font-family:inherit; transition:all 0.15s;
+}
+.restore-btn:hover { border-color:var(--primary-light); color:var(--primary); }
+.restore-btn.active { background:var(--primary-mid); color:white; border-color:var(--primary-mid); }
+
+/* ===== INTRO ===== */
+.intro {
+  background:var(--primary); border-radius:var(--radius); padding:2rem 2.5rem;
+  margin-bottom:1.5rem; position:relative; overflow:hidden;
+}
+.intro::before {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(60% 80% at 70% 10%,rgba(255,255,255,0.07) 0%,transparent 70%);
+}
+.intro-topo {
+  position:absolute; inset:0; opacity:0.04; pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Cg fill='none' stroke='white' stroke-width='1'%3E%3Cellipse cx='400' cy='200' rx='380' ry='180'/%3E%3Cellipse cx='410' cy='195' rx='320' ry='150'/%3E%3Cellipse cx='420' cy='190' rx='260' ry='120'/%3E%3Cellipse cx='415' cy='188' rx='200' ry='92'/%3E%3Cellipse cx='405' cy='185' rx='140' ry='65'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:800px 400px; background-position:center;
+}
+.intro-content { position:relative; z-index:1; }
+.intro h2 {
+  font-size:1.375rem; font-weight:700; letter-spacing:-0.08rem; color:white; margin-bottom:0.25rem;
+}
+.intro h2 span { color:var(--accent); }
+.intro-lead {
+  font-size:0.9375rem; font-weight:500; color:rgba(255,255,255,0.7);
+  letter-spacing:-0.02rem; margin-bottom:1.25rem; max-width:40rem;
+}
+.intro-steps { display:flex; gap:1rem; flex-wrap:wrap; }
+.intro-step {
+  flex:1; min-width:10rem; background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08); border-radius:0.75rem; padding:1rem;
+}
+.intro-step-num {
+  width:1.5rem; height:1.5rem; border-radius:50%; background:var(--accent);
+  color:var(--primary); font-size:0.6875rem; font-weight:800;
+  display:flex; align-items:center; justify-content:center; margin-bottom:0.5rem;
+}
+.intro-step-title { font-size:0.8125rem; font-weight:700; color:white; letter-spacing:-0.02rem; margin-bottom:0.2rem; }
+.intro-step-desc { font-size:0.75rem; font-weight:400; color:rgba(255,255,255,0.55); line-height:1.4; letter-spacing:-0.01rem; }
+.intro-dismiss {
+  position:absolute; top:1rem; right:1rem; background:none; border:none;
+  color:rgba(255,255,255,0.3); cursor:pointer; padding:0.25rem; z-index:2;
+  transition:color 0.15s;
+}
+.intro-dismiss:hover { color:white; }
+.intro-tip {
+  margin-top:1rem; font-size:0.75rem; font-weight:500; color:rgba(255,255,255,0.45);
+  letter-spacing:-0.01rem; font-style:italic;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity:0; }
+  to { opacity:1; }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scale(0.92); }
+  to { opacity:1; transform:scale(1); }
+}
+@keyframes slideInRight {
+  from { opacity:0; transform:translateX(20px); }
+  to { opacity:1; transform:translateX(0); }
+}
+.header-inner { animation:fadeIn 0.5s ease-out; }
+.nav-tab { animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.nav-tab:nth-child(1) { animation-delay:0.05s; }
+.nav-tab:nth-child(2) { animation-delay:0.1s; }
+.nav-tab:nth-child(3) { animation-delay:0.15s; }
+.nav-tab:nth-child(4) { animation-delay:0.2s; }
+.intro { animation:fadeInUp 0.5s 0.15s cubic-bezier(0.16,1,0.3,1) both; }
+.intro-step { animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.intro-step:nth-child(1) { animation-delay:0.25s; }
+.intro-step:nth-child(2) { animation-delay:0.35s; }
+.intro-step:nth-child(3) { animation-delay:0.45s; }
+.filter-btn { transition:all 0.15s cubic-bezier(0.16,1,0.3,1); }
+.filter-btn:active { transform:scale(0.95); }
+.filter-btn.active { animation:scaleIn 0.2s ease-out; }
+.perma-pill { transition:all 0.15s cubic-bezier(0.16,1,0.3,1); }
+.perma-pill:active { transform:scale(0.93); }
+.nav-tab { transition:all 0.15s cubic-bezier(0.16,1,0.3,1); }
+.nav-tab:active { transform:scale(0.96); }
+.card-btn { transition:all 0.15s cubic-bezier(0.16,1,0.3,1); }
+.card-btn:active { transform:scale(0.92); }
+.btn-bucket:active { transform:scale(0.92); }
+.stat-card { animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.stat-card:nth-child(1) { animation-delay:0.05s; }
+.stat-card:nth-child(2) { animation-delay:0.1s; }
+.stat-card:nth-child(3) { animation-delay:0.15s; }
+.stat-card:nth-child(4) { animation-delay:0.2s; }
+.stat-card:nth-child(5) { animation-delay:0.25s; }
+.bucket { animation:fadeInUp 0.4s cubic-bezier(0.16,1,0.3,1) both; }
+.bucket:nth-child(1) { animation-delay:0.05s; }
+.bucket:nth-child(2) { animation-delay:0.1s; }
+.bucket:nth-child(3) { animation-delay:0.15s; }
+.strat-card { animation:fadeInUp 0.35s cubic-bezier(0.16,1,0.3,1) both; }
+.strat-card:nth-child(1) { animation-delay:0.05s; }
+.strat-card:nth-child(2) { animation-delay:0.1s; }
+.strat-card:nth-child(3) { animation-delay:0.15s; }
+.strat-card:nth-child(4) { animation-delay:0.2s; }
+.strat-card:nth-child(5) { animation-delay:0.25s; }
+.strat-card:nth-child(6) { animation-delay:0.3s; }
+.program-card { cursor:pointer; }
+.program-card:active { transform:scale(0.98); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px) {
+  .buckets-grid { grid-template-columns:1fr; }
+  .programs-grid { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .header h1 { font-size:1.375rem; }
+  .header-inner { padding:1.5rem; }
+  .nav-tab { padding:0.4rem 0.75rem; font-size:0.75rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="topo-bg"></div>
+<div class="page-wrap">
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-glow"></div>
+    <div class="header-topo"></div>
+    <div class="header-content">
+      <div>
+        <h1>Emma's <span>Summer 2026</span></h1>
+        <div class="header-sub">Rising Sophomore, Class of 2029 &middot; Mountain View</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <button class="nav-tab active" data-tab="browse">
+    <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+    Browse <span class="tab-count" id="browseCount">35</span>
+  </button>
+  <button class="nav-tab" data-tab="schedule">
+    <svg viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+    Summer Plan <span class="tab-count" id="schedCount">0</span>
+  </button>
+  <button class="nav-tab" data-tab="strategy">
+    <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 4v4.5l3 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Strategy
+  </button>
+  <button class="nav-tab" data-tab="checklist">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Action Items
+  </button>
+</div>
+
+<div class="main">
+
+  <!-- ===== BROWSE ===== -->
+  <div class="section active" id="browse">
+    <div class="intro" id="introCard">
+      <button class="intro-dismiss" id="introDismiss" title="Dismiss">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="intro-topo"></div>
+      <div class="intro-content">
+        <h2>Plan a <span>meaningful summer</span></h2>
+        <div class="intro-lead">35 curated programs for Emma &mdash; filtered from the MVHS Activities List and TeenLife, removing anything that doesn't fit a rising sophomore. Browse, compare, and build a summer that balances what she cares about with what colleges look for.</div>
+        <div class="intro-steps">
+          <div class="intro-step">
+            <div class="intro-step-num">1</div>
+            <div class="intro-step-title">Browse &amp; filter</div>
+            <div class="intro-step-desc">Explore programs by category, PERMA dimension, or search. Strong fits are starred. Drag cards or click "+ Add."</div>
+          </div>
+          <div class="intro-step">
+            <div class="intro-step-num">2</div>
+            <div class="intro-step-title">Build the plan</div>
+            <div class="intro-step-desc">Drop activities into June, July, or August. The scorecard tracks PERMA balance, admission nutrients, and activity mix in real time.</div>
+          </div>
+          <div class="intro-step">
+            <div class="intro-step-num">3</div>
+            <div class="intro-step-title">Check the balance</div>
+            <div class="intro-step-desc">The ideal mix is 1 academic + 1 service + 1 fun activity. Warnings flag gaps, conflicts, and pay-to-play concerns.</div>
+          </div>
+        </div>
+        <div class="intro-tip">Tip: Cheaper, self-directed projects often impress more than expensive programs. Whatever she does, depth matters more than prestige.</div>
+      </div>
+    </div>
+    <div class="filters" id="filtersBar">
+      <input class="search-input" type="text" placeholder="Search programs..." id="searchInput">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="academic">Academic</button>
+      <button class="filter-btn" data-filter="stem">STEM</button>
+      <button class="filter-btn" data-filter="arts">Arts</button>
+      <button class="filter-btn" data-filter="volunteer">Volunteer</button>
+      <button class="filter-btn" data-filter="job">Jobs</button>
+      <button class="filter-btn" data-filter="sports">Sports</button>
+      <button class="filter-btn" data-filter="civic">Civic</button>
+      <select class="sort-select" id="sortSelect">
+        <option value="recommended">Recommended</option>
+        <option value="alpha">A-Z</option>
+        <option value="category">By Category</option>
+        <option value="duration">By Duration</option>
+      </select>
+    </div>
+    <div class="perma-filters" id="permaFilters">
+      <span class="perma-pill" data-p="P">P &mdash; Positive Emotion</span>
+      <span class="perma-pill" data-p="E">E &mdash; Engagement</span>
+      <span class="perma-pill" data-p="R">R &mdash; Relationships</span>
+      <span class="perma-pill" data-p="M">M &mdash; Meaning</span>
+      <span class="perma-pill" data-p="A">A &mdash; Accomplishment</span>
+    </div>
+    <div class="programs-grid" id="programsGrid"></div>
+    <div class="restore-bar" id="restoreBar" style="display:none">
+      <button class="restore-btn" id="restoreToggle"></button>
+    </div>
+  </div>
+
+  <!-- ===== SCHEDULE ===== -->
+  <div class="section" id="schedule">
+    <div class="scorecard" id="scorecard"></div>
+    <div id="warningsArea"></div>
+    <h3 class="section-title">Summer <span>Plan</span></h3>
+    <div class="buckets-grid">
+      <div class="bucket">
+        <div class="bucket-title">June</div>
+        <div class="bucket-items" data-month="june" id="bucket-june"></div>
+      </div>
+      <div class="bucket">
+        <div class="bucket-title">July</div>
+        <div class="bucket-items" data-month="july" id="bucket-july"></div>
+      </div>
+      <div class="bucket">
+        <div class="bucket-title">August</div>
+        <div class="bucket-items" data-month="august" id="bucket-august"></div>
+      </div>
+    </div>
+    <h3 class="section-title" style="margin-top:1.5rem">Calendar <span>View</span></h3>
+    <div id="calendarView"></div>
+    </div>
+  </div>
+
+  <!-- ===== STRATEGY ===== -->
+  <div class="section" id="strategy">
+    <h3 class="section-title">Admission <span>Strategy</span></h3>
+    <div class="strat-grid">
+      <div class="strat-card dark">
+        <h3><span class="strat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3l2 4.5 5 .7-3.6 3.5.8 5L10 14.5 5.8 16.7l.8-5L3 8.2l5-.7z" stroke="white" stroke-width="1.3" stroke-linejoin="round"/></svg></span>5 Admission Nutrients</h3>
+        <ul>
+          <li><strong>Intellectual Curiosity</strong> &mdash; Genuine interest in learning beyond school</li>
+          <li><strong>Service to Others</strong> &mdash; Volunteer, mentor, contribute</li>
+          <li><strong>Leadership / Initiative</strong> &mdash; Start things, take responsibility</li>
+          <li><strong>Collaboration</strong> &mdash; Work with others, build community</li>
+          <li><strong>Consistent Engagement</strong> &mdash; Stick with activities over time</li>
+        </ul>
+      </div>
+      <div class="strat-card">
+        <h3><span class="strat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3v14M6 7l4-4 4 4M3 17h14" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pay-to-Play Warning</h3>
+        <p>Expensive "guaranteed publication" programs can <strong>turn off</strong> admissions officers when an application looks bought rather than earned.</p>
+        <br>
+        <p><strong>Pro tip:</strong> Email regional admissions officers at target colleges. This counts as demonstrated interest!</p>
+      </div>
+      <div class="strat-card">
+        <h3><span class="strat-icon"><svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="white" stroke-width="1.5"/><circle cx="10" cy="10" r="3" stroke="white" stroke-width="1.5"/><circle cx="10" cy="10" r="1" fill="white"/></svg></span>The Sweet Spot</h3>
+        <p>The best summer sits at the intersection of:</p>
+        <ul>
+          <li>What Emma actually cares about (her values)</li>
+          <li>What colleges look for (admission nutrients)</li>
+          <li>What helps her grow (roles &amp; identities)</li>
+        </ul>
+        <br><p><em>"By doing [project], I'll grow as a [role] and show colleges [nutrient]."</em></p>
+      </div>
+      <div class="strat-card dark">
+        <h3><span class="strat-icon"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="3" height="12" rx="1" stroke="white" stroke-width="1.3"/><rect x="8.5" y="3" width="3" height="14" rx="1" stroke="white" stroke-width="1.3"/><rect x="14" y="7" width="3" height="10" rx="1" stroke="white" stroke-width="1.3"/></svg></span>NACAC Survey Rankings</h3>
+        <p>How colleges value different summer activities:</p>
+        <ul>
+          <li>Internships &mdash; <strong>68%</strong></li>
+          <li>Independent research &mdash; <strong>64%</strong></li>
+          <li>Traditional paid jobs &mdash; <strong>56%</strong></li>
+          <li>Academic programs &mdash; <strong>52%</strong></li>
+          <li>Arts programs &mdash; <strong>48%</strong></li>
+          <li>Community service &mdash; <strong>48%</strong></li>
+        </ul>
+        <p style="margin-top:0.375rem"><strong>All meaningfully valued &mdash; none vastly more than others.</strong></p>
+      </div>
+      <div class="strat-card">
+        <h3><span class="strat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 3a7 7 0 100 14 7 7 0 000-14z" stroke="white" stroke-width="1.5"/><path d="M10 7v3l2 2" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></span>PERMA Model</h3>
+        <ul>
+          <li><strong>P</strong>ositive Emotion &mdash; Joy, savoring experiences</li>
+          <li><strong>E</strong>ngagement &mdash; Flow states, deep absorption</li>
+          <li><strong>R</strong>elationships &mdash; Community outside school</li>
+          <li><strong>M</strong>eaning &mdash; Contributing to something larger</li>
+          <li><strong>A</strong>ccomplishment &mdash; Working toward real goals</li>
+        </ul>
+      </div>
+      <div class="strat-card dark">
+        <h3><span class="strat-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 16l3-5 3 3 3-7 3 4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>The Ideal Mix</h3>
+        <p><strong>1 academic/skill-building</strong> + <strong>1 service/volunteer</strong> + <strong>1 fun/personal</strong></p>
+        <br><p>Cheaper, self-directed projects often impress more than expensive programs. Whatever you do, do it deeply enough to have something real to write about.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CHECKLIST ===== -->
+  <div class="section" id="checklist">
+    <h3 class="section-title">Action <span>Items</span></h3>
+    <div class="checklist" id="checklistContainer"></div>
+  </div>
+</div>
+</div>
+
+<div class="panel-overlay" id="panelOverlay"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="panel-header">
+    <button class="panel-close" id="panelClose">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="panel-header-content">
+      <div class="panel-title" id="panelTitle"></div>
+      <div class="panel-cat-badge" id="panelCat"></div>
+    </div>
+  </div>
+  <div class="panel-body" id="panelBody"></div>
+  <div class="panel-footer" id="panelFooter"></div>
+</div>
+
+<div class="drop-bar" id="dropBar">
+  <div class="drop-bar-inner">
+    <div class="drop-zone" data-month="june">
+      <div class="drop-zone-label">June <span class="drop-zone-count" id="dz-count-june">0</span></div>
+      <div class="drop-zone-sub">Drop here</div>
+    </div>
+    <div class="drop-zone" data-month="july">
+      <div class="drop-zone-label">July <span class="drop-zone-count" id="dz-count-july">0</span></div>
+      <div class="drop-zone-sub">Drop here</div>
+    </div>
+    <div class="drop-zone" data-month="august">
+      <div class="drop-zone-label">August <span class="drop-zone-count" id="dz-count-august">0</span></div>
+      <div class="drop-zone-sub">Drop here</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const PROGRAMS = [
+  { id:1, name:"Stanford Pre-Collegiate Summer Institutes", category:"academic", location:"Stanford", duration:"4 weeks", desc:"Multiple academic programs in sciences, humanities, and more. Grades 8-12.", perma:["E","A"], nutrients:["curiosity","consistency"], url:"https://www.teenlife.com/l/summer/stanford-pre-collegiate-summer-institutes/", fit:"strong", dates:"Jun 20 - Jul 18", deadline:"Mar 15", actionItem:"Submit application" },
+  { id:2, name:"Summer Springboard at UC Berkeley", category:"academic", location:"UC Berkeley", duration:"2 weeks", desc:"Residential or commuter program with a variety of academic courses on campus.", perma:["E","R","A"], nutrients:["curiosity","collaboration"], url:"https://www.teenlife.com/l/summer/summer-springboard-at-uc-berkeley/", dates:"Jun 14 - Jun 27", deadline:"Mar 1", actionItem:"Submit application" },
+  { id:3, name:"Summer Discovery at UC Berkeley", category:"academic", location:"UC Berkeley", duration:"2-6 weeks", desc:"Pre-college academic enrichment for grades 9-12.", perma:["E","A"], nutrients:["curiosity","consistency"], url:"https://www.teenlife.com/l/summer/summer-discovery-at-uc-berkeley/", dates:"Jun 21 - Aug 1", deadline:"Apr 1", actionItem:"Submit application" },
+  { id:4, name:"Berkeley Coding Academy: Data Science to AI", category:"stem", location:"Virtual", duration:"4 weeks", desc:"Build, train, and deploy ML models. Data visualization in Python. Grades 6-12.", perma:["E","A"], nutrients:["curiosity","leadership"], url:"https://www.teenlife.com/l/summer/data-science-to-ai-summer-program/", dates:"Jul 6 - Jul 31", deadline:"May 15", actionItem:"Register online" },
+  { id:5, name:"STEAM in AI: Mentor-led Intensive", category:"stem", location:"Bay Area", duration:"4 weeks", desc:"AI fundamentals, design thinking, AI development & research. Faculty from Stanford, Berkeley, MIT.", perma:["E","R","A"], nutrients:["curiosity","collaboration","leadership"], url:"https://www.teenlife.com/l/summer/steam-in-ai-mentor-led-project-based-intensive/", dates:"Jun 22 - Jul 17", deadline:"May 1", actionItem:"Submit application" },
+  { id:6, name:"Stanford CARE Explorers: AI x Asian Health", category:"stem", location:"Stanford", duration:"2 weeks", desc:"In-person Stanford program on health, AI, and data analysis. Open to all backgrounds.", perma:["E","R","M","A"], nutrients:["curiosity","service","collaboration"], fit:"strong", url:"https://asianhealth.stanford.edu/education/care-explorers", dates:"Jul 13 - Jul 24", deadline:"Apr 15", actionItem:"Submit application" },
+  { id:7, name:"CENG Free Online Coding Classes", category:"stem", location:"Virtual", duration:"6 weeks", desc:"Free coding classes for all levels. Python, Java, and more. Taught by trained HS volunteers.", perma:["E","A"], nutrients:["curiosity"], url:"https://cengclass.org", dates:"Jun 15 - Jul 24", deadline:"May 31", actionItem:"Register at cengclass.org", flexible:true },
+  { id:8, name:"BlueStamp Engineering", category:"stem", location:"Bay Area", duration:"6 weeks", desc:"Six-week program where students build a passion project.", perma:["E","A"], nutrients:["curiosity","leadership","consistency"], url:"https://bluestampengineering.com/", dates:"Jun 15 - Jul 24", deadline:"Apr 15", actionItem:"Submit application" },
+  { id:9, name:"USF Summer Researchers in Global Health", category:"stem", location:"San Francisco", duration:"4 weeks", desc:"Summer research program focused on global health topics.", perma:["E","M","A"], nutrients:["curiosity","service"], url:"https://www.teenlife.com/l/summer/summer-researchers-in-global-health/", dates:"Jun 28 - Jul 25", deadline:"May 1", actionItem:"Submit application" },
+  { id:10, name:"Berkeley Rep Summer Theatre Intensive", category:"arts", location:"Berkeley", duration:"3 weeks", desc:"Professional-level summer theatre intensive at Berkeley Repertory Theatre.", perma:["P","E","R"], nutrients:["collaboration","consistency"], url:"https://www.teenlife.com/l/summer/berkeley-rep-school-summer-theatre-intensive/", dates:"Jul 7 - Jul 25", deadline:"May 15", actionItem:"Submit application" },
+  { id:11, name:"San Francisco Ballet Summer Program", category:"arts", location:"San Francisco", duration:"4 weeks", desc:"Four-week dance sessions in June-July. Grades 6-12.", perma:["P","E","A"], nutrients:["consistency"], url:"https://www.teenlife.com/l/summer/san-francisco-ballet-summer-program/", dates:"Jun 15 - Jul 10", deadline:"Mar 15", actionItem:"Submit audition materials" },
+  { id:12, name:"CSSSA (CA State Summer School for the Arts)", category:"arts", location:"Cal Poly Pomona", duration:"4 weeks", desc:"Residential program: Animation, Dance, Film, Music, Visual Arts, Theater, Writing. Ages 14-18.", perma:["P","E","R","A"], nutrients:["curiosity","collaboration","consistency"], url:"https://www.teenlife.com/l/summer/california-state-summer-school-for-the-arts-csssa/", dates:"Jul 11 - Aug 7", deadline:"Mar 5", actionItem:"Submit application + portfolio" },
+  { id:13, name:"Youth Filmmakers Camp (SFFILM)", category:"arts", location:"San Francisco", duration:"2 weeks", desc:"Intensive summer program with film professionals. Ages 14-18.", perma:["P","E","A"], nutrients:["curiosity","leadership"], url:"https://sffilm.org/young-filmmakers-camp/", dates:"Jul 14 - Jul 25", deadline:"May 1", actionItem:"Submit application" },
+  { id:14, name:"Buddies4Math Volunteer Tutor", category:"volunteer", location:"Mountain View", duration:"Ongoing", desc:"Tutor elementary students in math at local schools. 4-6 PM weekly.", perma:["R","M"], nutrients:["service","leadership"], url:"https://buddies4math.org", flexible:true, dates:"Jun - Aug" },
+  { id:15, name:"Breakthrough SF Leadership Program", category:"volunteer", location:"San Francisco", duration:"Summer", desc:"Mentor and lead 5-8th graders in academic program. Paid through SF Opportunities for All.", perma:["R","M","A"], nutrients:["service","leadership","collaboration"], url:"https://www.teenlife.com/l/volunteer/breakthrough-san-francisco-breakthrough-leadership-program/", dates:"Jun 16 - Jul 31", deadline:"Apr 1", actionItem:"Submit application" },
+  { id:16, name:"Friends of the MV Library", category:"volunteer", location:"Mountain View", duration:"Ongoing", desc:"Volunteer with the local library. Flexible hours.", perma:["R","M"], nutrients:["service","consistency"], flexible:true, url:"https://mvlibraryfriends.org/volunteer/", dates:"Flexible" },
+  { id:17, name:"HandsOn Bay Area", category:"volunteer", location:"Bay Area", duration:"Flexible", desc:"Aggregator of local volunteer opportunities across the Bay Area.", perma:["R","M"], nutrients:["service"], url:"https://www.handsonbayarea.org", flexible:true, dates:"Flexible" },
+  { id:18, name:"Canopy: Plant & Care for Trees", category:"volunteer", location:"Mountain View", duration:"Ongoing", desc:"Volunteer with Canopy to plant and care for trees around Mountain View.", perma:["P","R","M"], nutrients:["service","collaboration"], flexible:true, url:"https://canopy.org/get-involved/volunteer-with-canopy/", dates:"Flexible" },
+  { id:19, name:"Animal Assisted Happiness", category:"volunteer", location:"Bay Area", duration:"Ongoing", desc:"Volunteering with therapy animals. Great for building hours and joy.", perma:["P","R","M"], nutrients:["service"], flexible:true, url:"https://www.animalassistedhappiness.org/volunteer", dates:"Flexible" },
+  { id:20, name:"Think Zone Learning Tutor", category:"job", location:"Local", duration:"Ongoing", desc:"Paid tutoring position starting at $19-20/hour.", perma:["R","A"], nutrients:["leadership","consistency"], flexible:true, url:"https://www.jointhinkzone.com/", dates:"Flexible" },
+  { id:21, name:"Kumon Los Altos", category:"job", location:"Los Altos", duration:"Ongoing", desc:"Tutoring/assistant role at Kumon learning center.", perma:["R","A"], nutrients:["service","consistency"], flexible:true, url:"https://www.kumon.com/los-altos/", dates:"Flexible" },
+  { id:22, name:"Spartan Sports Camp", category:"job", location:"Local", duration:"Summer", desc:"Local summer camp counselor work with kids.", perma:["P","R","A"], nutrients:["leadership","service"], url:"https://www.spartanssportscamp.com/", dates:"Jun 9 - Aug 1", deadline:"May 15", actionItem:"Apply online" },
+  { id:23, name:"MV Tennis: Engage Camp", category:"sports", location:"Cuesta Park, MV", duration:"6 weeks", desc:"Best local match. Groups by age (13-15 cohort) and skill level. Structured progression.", perma:["P","E","R"], nutrients:["consistency"], fit:"strong", url:"https://mountainviewtennis.net/camps/index.html", dates:"Jun 16 - Jul 25", deadline:"May 1", actionItem:"Register online" },
+  { id:24, name:"South Bay Area Tennis & Pickleball", category:"sports", location:"South Bay", duration:"Flexible", desc:"Private lessons and group clinics. Can accelerate skills faster than camp.", perma:["P","E","A"], nutrients:["consistency"], flexible:true, url:"https://www.sbatennis.com/", dates:"Flexible" },
+  { id:25, name:"Silicon Valley Tennis Academy", category:"sports", location:"Silicon Valley", duration:"Flexible", desc:"Personalized coaching tailored to individual players.", perma:["E","A"], nutrients:["consistency"], flexible:true, url:"https://siliconvalleytennis.com/", dates:"Flexible" },
+  { id:26, name:"Kim Grant Tennis: Pickleball Camp", category:"sports", location:"Palo Alto", duration:"4 weeks", desc:"Top pickleball pick. Junior clinics and camps for all levels with certified coaches.", perma:["P","E","R"], nutrients:["collaboration"], fit:"strong", url:"https://www.kimgranttennis.com/summer-2026.html", dates:"Jun 23 - Jul 18", deadline:"May 15", actionItem:"Register online" },
+  { id:27, name:"Lifetime Activities: Tennis + Pickleball", category:"sports", location:"Sunnyvale", duration:"4 weeks", desc:"Combo day camp for both sports. Engaging drills, games, and friendly competition.", perma:["P","E","R"], nutrients:["collaboration"], url:"https://www.lifetimeactivities.com/sunnyvale/", dates:"Jun 16 - Jul 11", deadline:"May 1", actionItem:"Register online" },
+  { id:28, name:"MV Youth Advisory Council", category:"civic", location:"Mountain View", duration:"Year-round", desc:"Local civic engagement opportunity with the City of Mountain View.", perma:["R","M","A"], nutrients:["leadership","service","collaboration"], flexible:true, url:"https://www.mountainview.gov/our-city/city-council/boards-commissions-and-committees/youth-advisory-committee", dates:"Year-round" },
+  { id:29, name:"Santa Clara County Youth Task Force", category:"civic", location:"Santa Clara", duration:"Year-round", desc:"Voice for youth in government and community policy.", perma:["R","M","A"], nutrients:["leadership","service"], flexible:true, url:"https://ssa.santaclaracounty.gov/about-us/committees-commissions-and-councils/youth-task-force", dates:"Year-round", deadline:"Mar 31", actionItem:"Submit application" },
+  { id:30, name:"Summer Discovery: UCLA", category:"academic", location:"UCLA", duration:"2-6 weeks", desc:"Pre-college program, ages 12-18. Sessions June-August.", perma:["E","R","A"], nutrients:["curiosity","collaboration"], url:"https://www.teenlife.com/l/summer/summer-discovery-ucla/", dates:"Jun 28 - Aug 8", deadline:"Apr 15", actionItem:"Submit application" },
+  { id:31, name:"ACA Summer @ UCLA", category:"academic", location:"UCLA", duration:"2 weeks", desc:"Residential program, ages 14-18. June or July sessions.", perma:["E","R","A"], nutrients:["curiosity"], url:"https://www.teenlife.com/l/summer/aca-summer-at-ucla/", dates:"Jul 5 - Jul 18", deadline:"May 1", actionItem:"Submit application" },
+  { id:32, name:"UC San Diego Pre-College Programs", category:"academic", location:"UC San Diego", duration:"4 weeks", desc:"Grades 9-10 welcome. Earn credit, hands-on learning.", perma:["E","A"], nutrients:["curiosity","consistency"], url:"https://www.teenlife.com/l/summer/uc-san-diego-extension-precollege-programs/", dates:"Jul 6 - Jul 31", deadline:"May 15", actionItem:"Submit application" },
+  { id:33, name:"CSUN Summer Academic Enrichment (SAEP)", category:"academic", location:"Northridge", duration:"4 weeks", desc:"Day program in June, ages 12-18. Affordable option.", perma:["E","A"], nutrients:["curiosity"], url:"https://www.teenlife.com/l/summer/california-state-northridge-summer-academic-enrichment-program-saep/", dates:"Jun 15 - Jul 10", deadline:"May 1", actionItem:"Submit application" },
+  { id:34, name:"ESL Conversation Facilitator", category:"volunteer", location:"Mountain View", duration:"Ongoing", desc:"Help facilitate ESL conversations for the City of Mountain View.", perma:["R","M"], nutrients:["service","leadership","collaboration"], flexible:true, url:"https://www.mountainview.gov/our-city/departments/community-services/volunteer", dates:"Flexible" },
+  { id:35, name:"Lawrence Hall of Science (UC Berkeley)", category:"stem", location:"Berkeley", duration:"Varies", desc:"Various teen opportunities at UC Berkeley's science center.", perma:["E","A"], nutrients:["curiosity","service"], url:"https://lawrencehallofscience.org/visitors/opportunities-for-teens/", dates:"Jun 22 - Aug 14", deadline:"May 15", actionItem:"Register online" }
+];
+
+const GENERAL_PREP = [
+  { key:"values", text:"Complete CEG Values Exercise (pick 3-5 values)" },
+  { key:"roles", text:"Complete Roles & Identities Exercise" },
+  { key:"sentences", text:"Write 'By doing X, I'll grow as Y' sentences for top picks" },
+  { key:"admissions", text:"Email target college admissions officers about programs (counts as demonstrated interest)" },
+];
+
+const CONTEXT_EVENTS = [
+  { label:"Final Exams", start:"2026-06-03", end:"2026-06-05", type:"school" },
+  { label:"Last Day of School", start:"2026-06-05", end:"2026-06-05", type:"school" },
+  { label:"First Day of School", start:"2026-08-10", end:"2026-08-10", type:"school" },
+  { label:"VB Practice", start:"2026-06-01", end:"2026-06-01", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-04", end:"2026-06-04", type:"volleyball" },
+  { label:"Triple Crown (UT)", start:"2026-06-06", end:"2026-06-08", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-09", end:"2026-06-09", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-11", end:"2026-06-11", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-14", end:"2026-06-14", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-15", end:"2026-06-15", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-18", end:"2026-06-18", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-21", end:"2026-06-21", type:"volleyball" },
+  { label:"VB Practice", start:"2026-06-22", end:"2026-06-22", type:"volleyball" },
+  { label:"GJNC Nationals", start:"2026-06-25", end:"2026-06-28", type:"volleyball" },
+  { label:"Cooperstown", start:"2026-07-05", end:"2026-07-09", type:"family" },
+  { label:"Aptos", start:"2026-07-25", end:"2026-07-31", type:"family" },
+  { label:"Permit eligible", start:"2026-07-01", end:"2026-07-01", type:"milestone" },
+];
+
+const CAT_LABELS = { academic:'Academic', stem:'STEM', arts:'Arts', volunteer:'Volunteer', job:'Job', sports:'Sports', civic:'Civic' };
+const NUTRIENT_LABELS = { curiosity:'Intellectual Curiosity', service:'Service to Others', leadership:'Leadership', collaboration:'Collaboration', consistency:'Consistency' };
+const PERMA_LABELS = { P:'Positive Emotion', E:'Engagement', R:'Relationships', M:'Meaning', A:'Accomplishment' };
+
+let state = {
+  filter:'all', permaFilter:null, search:'', sort:'recommended',
+  dismissed: new Set(),
+  buckets: { june:[], july:[], august:[] },
+  checks: new Set(),
+  showDismissed: false
+};
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('emma-v4') || '{}');
+    if (s.dismissed) state.dismissed = new Set(s.dismissed);
+    if (s.buckets) state.buckets = s.buckets;
+    if (s.checks) state.checks = new Set(s.checks);
+  } catch(e) {}
+}
+function saveState() {
+  localStorage.setItem('emma-v4', JSON.stringify({
+    dismissed:[...state.dismissed],
+    buckets:state.buckets,
+    checks:[...state.checks]
+  }));
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.innerHTML = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+function toastWithUndo(msg, undoFn) {
+  const t = document.getElementById('toast');
+  t.innerHTML = `${msg}<button class="toast-undo">Undo</button>`;
+  t.classList.add('show');
+  t.querySelector('.toast-undo').addEventListener('click', () => {
+    undoFn();
+    t.classList.remove('show');
+  });
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+}
+
+function allScheduledIds() {
+  return [...new Set([...state.buckets.june, ...state.buckets.july, ...state.buckets.august])];
+}
+function isScheduled(id) {
+  return state.buckets.june.includes(id) || state.buckets.july.includes(id) || state.buckets.august.includes(id);
+}
+function getScheduledMonth(id) {
+  if (state.buckets.june.includes(id)) return 'june';
+  if (state.buckets.july.includes(id)) return 'july';
+  if (state.buckets.august.includes(id)) return 'august';
+  return null;
+}
+
+// ===== TABS =====
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+    if (tab.dataset.tab === 'schedule') renderSchedule();
+  });
+});
+
+// ===== FILTERS =====
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.filter = btn.dataset.filter;
+    renderBrowse();
+  });
+});
+document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderBrowse(); });
+document.getElementById('sortSelect').addEventListener('change', e => { state.sort = e.target.value; renderBrowse(); });
+document.querySelectorAll('.perma-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    const p = pill.dataset.p;
+    if (state.permaFilter === p) { state.permaFilter = null; pill.classList.remove('active'); }
+    else {
+      document.querySelectorAll('.perma-pill').forEach(x => x.classList.remove('active'));
+      state.permaFilter = p; pill.classList.add('active');
+    }
+    renderBrowse();
+  });
+});
+
+// ===== RENDER BROWSE =====
+function renderBrowse() {
+  const grid = document.getElementById('programsGrid');
+  grid.innerHTML = '';
+  const dismissedCount = state.dismissed.size;
+  const restoreBar = document.getElementById('restoreBar');
+  const restoreToggle = document.getElementById('restoreToggle');
+  if (dismissedCount > 0) {
+    restoreBar.style.display = '';
+    restoreToggle.textContent = state.showDismissed ? `Hide ${dismissedCount} dismissed` : `Show ${dismissedCount} dismissed`;
+    restoreToggle.className = 'restore-btn' + (state.showDismissed ? ' active' : '');
+  } else {
+    restoreBar.style.display = 'none';
+  }
+  let list = PROGRAMS.filter(p => state.showDismissed || !state.dismissed.has(p.id));
+  if (state.filter !== 'all') list = list.filter(p => p.category === state.filter);
+  if (state.permaFilter) list = list.filter(p => p.perma.includes(state.permaFilter));
+  if (state.search) {
+    const q = state.search.toLowerCase();
+    list = list.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.location.toLowerCase().includes(q));
+  }
+  // Sort
+  if (state.sort === 'recommended') {
+    list.sort((a,b) => {
+      const sa = isScheduled(a.id)?0:1, sb = isScheduled(b.id)?0:1;
+      if (sa!==sb) return sa-sb;
+      const fa = a.fit==='strong'?0:1, fb = b.fit==='strong'?0:1;
+      if (fa!==fb) return fa-fb;
+      return b.nutrients.length - a.nutrients.length;
+    });
+  } else if (state.sort === 'alpha') {
+    list.sort((a,b) => a.name.localeCompare(b.name));
+  } else if (state.sort === 'category') {
+    list.sort((a,b) => a.category.localeCompare(b.category) || a.name.localeCompare(b.name));
+  } else if (state.sort === 'duration') {
+    const durationWeeks = d => { const m = d.match(/(\d+)/); return m ? parseInt(m[1]) : 99; };
+    list.sort((a,b) => durationWeeks(a.duration) - durationWeeks(b.duration));
+  }
+
+  document.getElementById('browseCount').textContent = list.length;
+
+  if (!list.length) {
+    grid.innerHTML = '<p style="color:var(--text-secondary);padding:2rem;text-align:center;font-size:0.875rem">No programs match your filters.</p>';
+    return;
+  }
+  list.forEach((p, i) => {
+    const card = makeCard(p);
+    card.style.animationDelay = `${Math.min(i * 0.04, 0.6)}s`;
+    grid.appendChild(card);
+  });
+}
+
+function getContextConflicts(prog) {
+  if (prog.flexible) return [];
+  const range = parseRange(prog.dates);
+  if (!range) return [];
+  return CONTEXT_EVENTS.filter(ce => {
+    const ceStart = new Date(ce.start + 'T00:00:00');
+    const ceEnd = new Date(ce.end + 'T00:00:00');
+    return range.start <= ceEnd && ceStart <= range.end;
+  });
+}
+
+const CTX_ICON_COLORS = {
+  school:'#bf6c00', volleyball:'#ad1457', family:'#3949ab', milestone:'#2e7d32'
+};
+
+function makeCard(prog) {
+  const scheduled = isScheduled(prog.id);
+  const month = getScheduledMonth(prog.id);
+  const notes = JSON.parse(localStorage.getItem('emma-notes') || '{}');
+  const hasNote = !!notes[prog.id];
+  const ctxConflicts = getContextConflicts(prog);
+  const isDismissed = state.dismissed.has(prog.id);
+  const card = document.createElement('div');
+  card.className = 'program-card' + (scheduled ? ' in-bucket' : '') + (isDismissed ? ' dismissed' : '');
+  card.draggable = true;
+  card.dataset.id = prog.id;
+
+  const monthLabel = month ? month.charAt(0).toUpperCase()+month.slice(1) : '';
+
+  card.innerHTML = `
+    <div class="card-top">
+      <span class="card-dot dot-${prog.category}"></span>
+      <div class="card-title-wrap">
+        <div class="card-title">${prog.name}${prog.fit==='strong'?'<span class="star-badge">&#9733;</span>':''}</div>
+        <span class="card-cat">${CAT_LABELS[prog.category]}</span>${hasNote?'<span class="card-note-dot" title="Has notes"></span>':''}${ctxConflicts.length ? `<span class="card-conflict-wrap"><span class="card-conflict-icon ctx-${ctxConflicts[0].type}"><svg viewBox="0 0 16 16" fill="none"><path d="M8 2L1.5 13h13L8 2z" stroke="${CTX_ICON_COLORS[ctxConflicts[0].type]}" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 7v2.5M8 11.25v.25" stroke="${CTX_ICON_COLORS[ctxConflicts[0].type]}" stroke-width="1.5" stroke-linecap="round"/></svg></span><span class="card-conflict-tip">Overlaps with:<br>${ctxConflicts.map(cc => `<span style="font-weight:400;display:flex;justify-content:space-between;gap:0.75rem;padding-left:0.5rem"><span>${cc.label}</span><span style="opacity:0.6">${cc.start === cc.end ? cc.start.slice(5).replace('-','/') : cc.start.slice(5).replace('-','/') + ' - ' + cc.end.slice(5).replace('-','/')}</span></span>`).join('')}</span></span>` : ''}
+      </div>
+    </div>
+    <div class="card-meta">
+      <span>${prog.location}</span>
+      <span>${prog.duration}</span>
+      <span>${prog.dates}</span>
+    </div>
+    <div class="card-desc">${prog.desc}</div>
+    <div class="card-tags">
+      ${prog.perma.map(p=>`<span class="tag">${p}</span>`).join('')}
+      ${prog.nutrients.map(n=>`<span class="tag">${NUTRIENT_LABELS[n]}</span>`).join('')}
+    </div>
+    <div class="card-footer">
+      <div style="display:flex;align-items:center;gap:0.375rem">
+        ${scheduled
+          ? `<span style="font-size:0.6875rem;font-weight:700;color:var(--primary-light)">In ${monthLabel}</span>`
+          : `<div style="position:relative"><button class="card-btn btn-bucket" data-id="${prog.id}">+ Add</button></div>`
+        }
+        ${prog.url ? `<a href="${prog.url}" target="_blank" class="card-link" title="Visit program website"><svg viewBox="0 0 16 16" fill="none"><path d="M6 3h7v7M13 3L5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}
+      </div>
+      <div class="card-actions">
+        ${isDismissed
+          ? `<button class="card-btn btn-save" data-action="restore" data-id="${prog.id}">Restore</button>`
+          : scheduled
+            ? `<button class="card-btn btn-dismiss" data-action="unschedule" data-id="${prog.id}">Remove</button>`
+            : `<button class="card-btn btn-dismiss" data-action="dismiss" data-id="${prog.id}">Dismiss</button>`
+        }
+      </div>
+    </div>
+  `;
+
+  // Drag
+  card.addEventListener('dragstart', e => { e.dataTransfer.setData('text/plain', prog.id); card.classList.add('dragging'); showDropBar(prog.id); });
+  card.addEventListener('dragend', () => { card.classList.remove('dragging'); hideDropBar(); });
+  card.addEventListener('click', e => {
+    if (e.target.closest('button, a, select, .btn-bucket-menu')) return;
+    openPanel(prog.id);
+  });
+
+  // Add to month button
+  const addBtn = card.querySelector('.btn-bucket');
+  if (addBtn) {
+    const validMonths = getValidMonths(prog);
+    if (validMonths.length === 1 || (!prog.flexible && validMonths.length > 0)) {
+      addBtn.textContent = validMonths.length > 1
+        ? `+ Add to ${validMonths.map(m=>m.charAt(0).toUpperCase()+m.slice(1)).join(' & ')}`
+        : `+ Add to ${validMonths[0].charAt(0).toUpperCase()+validMonths[0].slice(1)}`;
+      addBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        addToBucket(prog.id, validMonths[0]);
+      });
+    } else {
+      addBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        document.querySelectorAll('.btn-bucket-menu').forEach(m => m.remove());
+        const menu = document.createElement('div');
+        menu.className = 'btn-bucket-menu';
+        validMonths.forEach(m => {
+          const opt = document.createElement('button');
+          opt.className = 'btn-bucket-option';
+          opt.textContent = m.charAt(0).toUpperCase()+m.slice(1);
+          opt.addEventListener('click', ev => {
+            ev.stopPropagation();
+            menu.remove();
+            addToBucket(prog.id, m);
+          });
+          menu.appendChild(opt);
+        });
+        addBtn.parentElement.appendChild(menu);
+        setTimeout(() => document.addEventListener('click', function rm() { menu.remove(); document.removeEventListener('click', rm); }), 10);
+      });
+    }
+  }
+
+  // Dismiss / Unschedule / Restore
+  const actionBtn = card.querySelector('[data-action]');
+  if (actionBtn) {
+    actionBtn.addEventListener('click', () => {
+      if (actionBtn.dataset.action === 'dismiss') {
+        state.dismissed.add(prog.id); saveState(); renderBrowse();
+        toastWithUndo(`Dismissed ${prog.name}`, () => {
+          state.dismissed.delete(prog.id); saveState(); renderBrowse();
+        });
+      } else if (actionBtn.dataset.action === 'restore') {
+        state.dismissed.delete(prog.id); saveState(); renderBrowse();
+        toast(`Restored ${prog.name}`);
+      } else {
+        removeFromBuckets(prog.id);
+        saveState(); renderBrowse();
+        toast(`Removed ${prog.name}`);
+      }
+    });
+  }
+
+  return card;
+}
+
+// ===== DATE CONFLICT LOGIC =====
+const MONTH_MAP = {Jun:5,Jul:6,Aug:7};
+function parseRange(dates) {
+  if (!dates) return null;
+  const m = dates.match(/^(Jun|Jul|Aug)\s+(\d+)\s*-\s*(Jun|Jul|Aug)\s+(\d+)$/);
+  if (!m) return null;
+  return { start: new Date(2026, MONTH_MAP[m[1]], parseInt(m[2])), end: new Date(2026, MONTH_MAP[m[3]], parseInt(m[4])) };
+}
+function rangesOverlap(a, b) {
+  if (!a || !b) return false;
+  return a.start <= b.end && b.start <= a.end;
+}
+function findConflicts(progId, month) {
+  const prog = PROGRAMS.find(p=>p.id===progId);
+  if (!prog || prog.flexible) return [];
+  const range = parseRange(prog.dates);
+  if (!range) return [];
+  const conflicts = [];
+  state.buckets[month].forEach(existingId => {
+    if (existingId === progId) return;
+    const ex = PROGRAMS.find(p=>p.id===existingId);
+    if (!ex || ex.flexible) return;
+    const exRange = parseRange(ex.dates);
+    if (rangesOverlap(range, exRange)) conflicts.push(existingId);
+  });
+  return conflicts;
+}
+
+function getValidMonths(prog) {
+  if (prog.flexible) return ['june','july','august'];
+  const range = parseRange(prog.dates);
+  if (!range) return ['june','july','august'];
+  const months = [];
+  if (range.start.getMonth() <= 5 && range.end.getMonth() >= 5) months.push('june');
+  if (range.start.getMonth() <= 6 && range.end.getMonth() >= 6) months.push('july');
+  if (range.start.getMonth() <= 7 && range.end.getMonth() >= 7) months.push('august');
+  if (range.start.getMonth() === 5) months.includes('june') || months.push('june');
+  if (range.end.getMonth() === 5) months.includes('june') || months.push('june');
+  if (range.start.getMonth() === 6) months.includes('july') || months.push('july');
+  if (range.end.getMonth() === 6) months.includes('july') || months.push('july');
+  if (range.start.getMonth() === 7) months.includes('august') || months.push('august');
+  if (range.end.getMonth() === 7) months.includes('august') || months.push('august');
+  return months.length ? months : ['june','july','august'];
+}
+
+function addToBucket(id, month) {
+  const prog = PROGRAMS.find(x=>x.id===id);
+  const validMonths = getValidMonths(prog);
+  removeFromBuckets(id);
+  validMonths.forEach(m => {
+    if (!state.buckets[m].includes(id)) state.buckets[m].push(id);
+  });
+  saveState(); renderBrowse(); updateScheduleCount();
+  const label = validMonths.length > 1
+    ? validMonths.map(m=>m.charAt(0).toUpperCase()+m.slice(1)).join(' & ')
+    : month.charAt(0).toUpperCase()+month.slice(1);
+  toast(`${prog.name} added to ${label}`);
+  validMonths.forEach(m => highlightConflicts(id, m));
+}
+function removeFromBuckets(id) {
+  ['june','july','august'].forEach(m => {
+    state.buckets[m] = state.buckets[m].filter(x => x !== id);
+  });
+}
+function highlightConflicts(newId, month) {
+  const conflicts = findConflicts(newId, month);
+  if (!conflicts.length) return;
+  // Switch to schedule tab to show the conflicts
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelector('[data-tab="schedule"]').classList.add('active');
+  document.getElementById('schedule').classList.add('active');
+  renderSchedule();
+  // Now highlight
+  const bucket = document.getElementById('bucket-'+month).closest('.bucket');
+  bucket.classList.add('has-conflict');
+  const allConflictIds = [newId, ...conflicts];
+  document.querySelectorAll(`#bucket-${month} .bucket-item`).forEach(item => {
+    const itemId = parseInt(item.dataset.progId);
+    if (allConflictIds.includes(itemId)) item.classList.add('conflict');
+  });
+  // Add banner
+  const prog = PROGRAMS.find(p=>p.id===newId);
+  const conflictNames = conflicts.map(cid => PROGRAMS.find(p=>p.id===cid)?.name).filter(Boolean);
+  const banner = document.createElement('div');
+  banner.className = 'conflict-banner';
+  banner.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L1 14h14L8 1.5z" stroke="#a94442" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5v.5" stroke="#a94442" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Date conflict: <strong>${prog.name}</strong> overlaps with <strong>${conflictNames.join('</strong>, <strong>')}</strong>. Drag one out to resolve.</span>`;
+  const bucketItems = document.getElementById('bucket-'+month);
+  bucketItems.parentElement.insertBefore(banner, bucketItems);
+  // Auto-clear after removal
+  setTimeout(() => { bucket.classList.remove('has-conflict'); }, 8000);
+}
+function updateScheduleCount() {
+  document.getElementById('schedCount').textContent = allScheduledIds().length;
+}
+
+// ===== RENDER SCHEDULE =====
+function renderSchedule() {
+  renderBuckets();
+  renderCalendar();
+  renderScorecard();
+  renderWarnings();
+}
+
+function renderBuckets() {
+  document.querySelectorAll('.conflict-banner').forEach(b => b.remove());
+  document.querySelectorAll('.bucket').forEach(b => b.classList.remove('has-conflict'));
+  ['june','july','august'].forEach(month => {
+    const el = document.getElementById('bucket-'+month);
+    el.innerHTML = '';
+    const items = state.buckets[month];
+    if (!items.length) {
+      el.innerHTML = '<div class="bucket-empty">Drag programs here or use "+ Add"</div>';
+    } else {
+      items.forEach((id,idx) => {
+        const prog = PROGRAMS.find(p=>p.id===id);
+        if (!prog) return;
+        const item = document.createElement('div');
+        item.className = 'bucket-item';
+        item.draggable = true;
+        item.dataset.progId = id;
+        const progMonths = getValidMonths(prog);
+        const spans = progMonths.length > 1 && !prog.flexible;
+        const otherMonths = progMonths.filter(m => m !== month);
+        item.innerHTML = `
+          <span class="item-dot dot-${prog.category}"></span>
+          <span class="item-name">${prog.name}</span>
+          ${spans ? `<span class="span-badge">+ ${otherMonths.map(m=>m.charAt(0).toUpperCase()+m.slice(1)).join(', ')}</span>` : ''}
+          <span style="font-size:0.625rem;opacity:0.5">${prog.dates}</span>
+          <button class="item-remove">&times;</button>
+        `;
+        item.querySelector('.item-remove').addEventListener('click', () => {
+          state.buckets[month].splice(idx,1); saveState(); renderSchedule(); updateScheduleCount(); renderBrowse();
+          toast(`Removed from ${month}`);
+        });
+        item.addEventListener('dragstart', e => {
+          e.dataTransfer.setData('text/plain', id);
+          e.dataTransfer.setData('source-month', month);
+        });
+        el.appendChild(item);
+      });
+    }
+  });
+  setupDropZones();
+}
+
+function setupDropZones() {
+  document.querySelectorAll('.bucket-items').forEach(slot => {
+    slot.addEventListener('dragover', e => { e.preventDefault(); slot.classList.add('drag-over'); });
+    slot.addEventListener('dragleave', () => slot.classList.remove('drag-over'));
+    slot.addEventListener('drop', e => {
+      e.preventDefault(); slot.classList.remove('drag-over');
+      const id = parseInt(e.dataTransfer.getData('text/plain'));
+      const month = slot.dataset.month;
+      const srcMonth = e.dataTransfer.getData('source-month');
+      if (srcMonth) removeFromBuckets(id);
+      const prog = PROGRAMS.find(p=>p.id===id);
+      const validMonths = prog ? getValidMonths(prog) : [month];
+      validMonths.forEach(m => {
+        if (!state.buckets[m].includes(id)) state.buckets[m].push(id);
+      });
+      saveState(); renderSchedule(); updateScheduleCount(); renderBrowse();
+      const label = validMonths.length > 1
+        ? validMonths.map(m=>m.charAt(0).toUpperCase()+m.slice(1)).join(' & ')
+        : month.charAt(0).toUpperCase()+month.slice(1);
+      if (prog) toast(`${prog.name} added to ${label}`);
+      validMonths.forEach(m => highlightConflictsInPlace(id, m));
+    });
+  });
+}
+function highlightConflictsInPlace(newId, month) {
+  const conflicts = findConflicts(newId, month);
+  if (!conflicts.length) return;
+  const bucket = document.getElementById('bucket-'+month).closest('.bucket');
+  bucket.classList.add('has-conflict');
+  const allConflictIds = [newId, ...conflicts];
+  document.querySelectorAll(`#bucket-${month} .bucket-item`).forEach(item => {
+    if (allConflictIds.includes(parseInt(item.dataset.progId))) item.classList.add('conflict');
+  });
+  const prog = PROGRAMS.find(p=>p.id===newId);
+  const conflictNames = conflicts.map(cid => PROGRAMS.find(p=>p.id===cid)?.name).filter(Boolean);
+  const banner = document.createElement('div');
+  banner.className = 'conflict-banner';
+  banner.innerHTML = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L1 14h14L8 1.5z" stroke="#a94442" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5v.5" stroke="#a94442" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span>Date conflict: <strong>${prog.name}</strong> overlaps with <strong>${conflictNames.join('</strong>, <strong>')}</strong></span>`;
+  const bucketItems = document.getElementById('bucket-'+month);
+  bucketItems.parentElement.insertBefore(banner, bucketItems);
+}
+
+// ===== CALENDAR VIEW =====
+function renderCalendar() {
+  const container = document.getElementById('calendarView');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const ids = allScheduledIds();
+  const progs = ids.map(id => PROGRAMS.find(p=>p.id===id)).filter(Boolean);
+
+  const events = [];
+  progs.forEach(prog => {
+    const range = parseRange(prog.dates);
+    if (range) events.push({ prog, start: range.start, end: range.end, flexible: false });
+    else if (prog.flexible) events.push({ prog, start: null, end: null, flexible: true });
+  });
+
+  const conflictIds = new Set();
+  const nonFlex = events.filter(e => !e.flexible);
+  for (let i = 0; i < nonFlex.length; i++) {
+    for (let j = i+1; j < nonFlex.length; j++) {
+      if (rangesOverlap(nonFlex[i], nonFlex[j])) {
+        conflictIds.add(nonFlex[i].prog.id);
+        conflictIds.add(nonFlex[j].prog.id);
+      }
+    }
+  }
+
+  // Parse context events
+  const ctxParsed = CONTEXT_EVENTS.map(ce => ({
+    ...ce,
+    startD: new Date(ce.start + 'T00:00:00'),
+    endD: new Date(ce.end + 'T00:00:00'),
+  }));
+
+  // Legend
+  const catColors = {academic:'#e0e4fb',stem:'#d4f0e0',arts:'#f0e0f5',volunteer:'#d4ede8',job:'#f5ecd4',sports:'#f5d8d8',civic:'#d4e6f0'};
+  const ctxColors = {school:'#fff3e0',volleyball:'#fce4ec',family:'#e8eaf6',milestone:'#e8f5e9'};
+  const ctxLabels = {school:'School',volleyball:'Volleyball',family:'Family',milestone:'Milestone'};
+  const usedCats = [...new Set(progs.map(p=>p.category))];
+  const usedCtx = [...new Set(CONTEXT_EVENTS.map(e=>e.type))];
+  let legendHtml = '<div class="cal-legend">';
+  usedCats.forEach(cat => {
+    legendHtml += `<div class="cal-legend-item"><span class="cal-legend-dot" style="background:${catColors[cat]}"></span>${CAT_LABELS[cat]}</div>`;
+  });
+  usedCtx.forEach(ct => {
+    legendHtml += `<div class="cal-legend-item"><span class="cal-legend-dot" style="background:${ctxColors[ct]}"></span>${ctxLabels[ct]}</div>`;
+  });
+  if (conflictIds.size > 0) legendHtml += `<div class="cal-legend-item"><span class="cal-conflict-dot" style="margin-right:0.15rem"></span>Conflict</div>`;
+  legendHtml += '</div>';
+  container.innerHTML = legendHtml;
+
+  const MONTHS = [
+    { name:'June 2026', year:2026, month:5 },
+    { name:'July 2026', year:2026, month:6 },
+    { name:'August 2026', year:2026, month:7 },
+  ];
+  const DOW = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+  MONTHS.forEach(mo => {
+    const div = document.createElement('div');
+    div.className = 'cal-month';
+    const daysInMonth = new Date(mo.year, mo.month+1, 0).getDate();
+    const startDow = (new Date(mo.year, mo.month, 1).getDay() + 6) % 7;
+
+    let html = `<div class="cal-month-header">${mo.name}</div><div class="cal-grid">`;
+    DOW.forEach(d => { html += `<div class="cal-dow">${d}</div>`; });
+    for (let i = 0; i < startDow; i++) html += '<div class="cal-day outside"></div>';
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(mo.year, mo.month, day);
+      const dow = (date.getDay() + 6) % 7; // 0=Mon
+      const dayEvents = events.filter(e => !e.flexible && date >= e.start && date <= e.end);
+      const conflictingOnDay = dayEvents.filter(e => conflictIds.has(e.prog.id));
+      const hasConflict = conflictingOnDay.length >= 2;
+
+      // Context events for this day
+      const dayCtx = ctxParsed.filter(ce => date >= ce.startD && date <= ce.endD);
+
+      html += `<div class="cal-day${hasConflict?' has-conflict':''}">`;
+      html += `<div class="cal-day-num">${day}</div>`;
+
+      const hasAny = dayEvents.length || dayCtx.length;
+      if (hasAny) {
+        html += '<div class="cal-events">';
+        // Context events first
+        dayCtx.forEach(ce => {
+          const isCtxStart = date.getTime() === ce.startD.getTime();
+          const isCtxWeekStart = dow === 0 || day === 1;
+          const showCtxLabel = isCtxStart || isCtxWeekStart;
+          html += `<div class="cal-event cal-event-context ctx-${ce.type}" title="${ce.label}">`;
+          html += showCtxLabel ? `<span class="cal-ev-text">${ce.label}</span>` : '';
+          html += '</div>';
+        });
+        // Program events
+        dayEvents.forEach(e => {
+          const isStart = date.getTime() === e.start.getTime();
+          const isWeekStart = dow === 0 || day === 1;
+          const isConflict = conflictIds.has(e.prog.id) && hasConflict;
+          const showLabel = isStart || isWeekStart;
+          const label = showLabel ? (isStart ? e.prog.name : e.prog.name.split(' ').slice(0,3).join(' ')) : '';
+
+          html += `<div class="cal-event cal-event-${e.prog.category}${isConflict?' conflict':''}" title="${e.prog.name} (${e.prog.dates})" data-prog-id="${e.prog.id}">`;
+          if (isConflict && showLabel) html += '<span class="cal-conflict-dot"></span>';
+          html += label ? `<span class="cal-ev-text">${label}</span>` : '';
+          html += `<button class="cal-ev-remove" data-remove-id="${e.prog.id}">&times;</button>`;
+          html += '</div>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
+    const totalCells = startDow + daysInMonth;
+    const trailing = (7 - (totalCells % 7)) % 7;
+    for (let i = 0; i < trailing; i++) html += '<div class="cal-day outside"></div>';
+    html += '</div>';
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+
+  // Wire up interactions
+  container.querySelectorAll('.cal-ev-remove').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const id = parseInt(btn.dataset.removeId);
+      removeFromBuckets(id);
+      saveState(); renderSchedule(); updateScheduleCount(); renderBrowse();
+      const p = PROGRAMS.find(x=>x.id===id);
+      if (p) toast(`Removed ${p.name}`);
+    });
+  });
+  container.querySelectorAll('.cal-event').forEach(ev => {
+    ev.addEventListener('click', e => {
+      if (e.target.closest('.cal-ev-remove')) return;
+      const id = parseInt(ev.dataset.progId);
+      if (id) openPanel(id);
+    });
+  });
+
+  const flexProgs = progs.filter(p => p.flexible);
+  if (flexProgs.length) {
+    const note = document.createElement('div');
+    note.style.cssText = 'font-size:0.75rem;color:var(--text-secondary);margin-top:0.5rem;padding:0.625rem 0.75rem;background:var(--bg-alt);border-radius:0.5rem';
+    note.innerHTML = '<strong style="color:var(--primary)">Flexible/ongoing:</strong> ' +
+      flexProgs.map(p => p.name).join(', ') + ' &mdash; these run throughout summer on a flexible schedule.';
+    container.appendChild(note);
+  }
+}
+
+// ===== SCORECARD =====
+function renderScorecard() {
+  const ids = allScheduledIds();
+  const progs = ids.map(id => PROGRAMS.find(p=>p.id===id)).filter(Boolean);
+
+  // PERMA
+  const perma = {P:0,E:0,R:0,M:0,A:0};
+  progs.forEach(p => p.perma.forEach(k => perma[k]++));
+  const pMax = Math.max(1,...Object.values(perma));
+
+  // Nutrients
+  const nutrients = new Set();
+  progs.forEach(p => p.nutrients.forEach(n => nutrients.add(n)));
+
+  // Mix
+  const hasCats = new Set(progs.map(p=>p.category));
+  const hasAcademic = hasCats.has('academic') || hasCats.has('stem');
+  const hasService = hasCats.has('volunteer') || hasCats.has('civic');
+  const hasFun = hasCats.has('sports') || hasCats.has('arts');
+
+  const sc = document.getElementById('scorecard');
+  const checkSvg = `<svg viewBox="0 0 8 8" fill="none"><path stroke="#163036" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6.664 2.5 2.998 6.167 1.33 4.5"/></svg>`;
+
+  sc.innerHTML = `
+    <div class="scorecard-grid">
+      <div class="score-block">
+        <h4>PERMA Balance</h4>
+        ${Object.keys(perma).map(k => `
+          <div class="perma-row">
+            <span class="perma-label">${k} &mdash; ${PERMA_LABELS[k]}</span>
+            <div class="perma-track"><div class="perma-fill" style="width:${(perma[k]/pMax)*100}%"></div></div>
+            <span class="perma-val">${perma[k]}</span>
+          </div>
+        `).join('')}
+      </div>
+      <div class="score-block">
+        <h4>Admission Nutrients</h4>
+        <div class="nutrient-list">
+          ${Object.keys(NUTRIENT_LABELS).map(n => `
+            <div class="nutrient-row">
+              <span class="nutrient-check ${nutrients.has(n)?'filled':'empty'}">${nutrients.has(n)?checkSvg:''}</span>
+              ${NUTRIENT_LABELS[n]}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="score-block">
+        <h4>Activity Mix</h4>
+        <div class="mix-row">
+          <span class="nutrient-check ${hasAcademic?'filled':'empty'}">${hasAcademic?checkSvg:''}</span>
+          Academic / Skill-building
+        </div>
+        <div class="mix-row">
+          <span class="nutrient-check ${hasService?'filled':'empty'}">${hasService?checkSvg:''}</span>
+          Service / Volunteer
+        </div>
+        <div class="mix-row">
+          <span class="nutrient-check ${hasFun?'filled':'empty'}">${hasFun?checkSvg:''}</span>
+          Fun / Personal
+        </div>
+        <div style="margin-top:0.75rem">
+          <h4>Summer Coverage</h4>
+          <div style="margin-top:0.375rem;font-size:0.8125rem;font-weight:600;color:var(--primary)">
+            ${state.buckets.june.length} in June &middot; ${state.buckets.july.length} in July &middot; ${state.buckets.august.length} in August
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ===== WARNINGS =====
+function renderWarnings() {
+  const area = document.getElementById('warningsArea');
+  area.innerHTML = '';
+  const ids = allScheduledIds();
+  const progs = ids.map(id=>PROGRAMS.find(p=>p.id===id)).filter(Boolean);
+  if (!progs.length) return;
+
+  const warns = [];
+  const tips = [];
+
+  const hasCats = new Set(progs.map(p=>p.category));
+  if (!hasCats.has('volunteer') && !hasCats.has('civic')) {
+    warns.push('No volunteer or civic activity yet. Colleges value service — consider Buddies4Math, Breakthrough SF, or the MV Youth Advisory Council.');
+  }
+  if (!hasCats.has('sports') && !hasCats.has('arts')) {
+    warns.push('No fun/personal activity. A balanced summer includes something enjoyable — consider tennis, arts, or pickleball.');
+  }
+  if (!hasCats.has('academic') && !hasCats.has('stem')) {
+    warns.push('No academic or skill-building program yet. Consider Stanford Pre-Collegiate or a coding program.');
+  }
+
+  const nutrients = new Set();
+  progs.forEach(p => p.nutrients.forEach(n => nutrients.add(n)));
+  const missing = Object.keys(NUTRIENT_LABELS).filter(n => !nutrients.has(n));
+  if (missing.length > 0 && missing.length <= 2) {
+    warns.push(`Missing admission nutrients: ${missing.map(n=>NUTRIENT_LABELS[n]).join(', ')}. Consider programs that cover ${missing.length === 1 ? 'this' : 'these'}.`);
+  }
+
+  const paidCount = progs.filter(p => !p.flexible && p.category !== 'volunteer' && p.category !== 'civic' && p.category !== 'job').length;
+  if (paidCount >= 3) {
+    warns.push('Pay-to-play caution: multiple paid programs selected. Admissions officers may view this negatively — balance with self-directed or volunteer work.');
+  }
+
+  const perma = {P:0,E:0,R:0,M:0,A:0};
+  progs.forEach(p => p.perma.forEach(k => perma[k]++));
+  const emptyPerma = Object.keys(perma).filter(k => perma[k]===0);
+  if (emptyPerma.length > 0 && emptyPerma.length <= 2) {
+    tips.push(`PERMA gap: "${emptyPerma.map(k=>PERMA_LABELS[k]).join('" and "')}" not covered. A well-rounded summer touches all five.`);
+  }
+
+  if (progs.length >= 1 && progs.length <= 2) {
+    tips.push('The ideal mix is 3-4 core activities. You have room to add more.');
+  }
+
+  const warnIcon = `<svg class="warning-icon" width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5L1 14h14L8 1.5z" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5v.5" stroke="#b45309" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+  const tipIcon = `<svg class="warning-icon" width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="#2d5a1e" stroke-width="1.3"/><path d="M8 5v4M8 11v.5" stroke="#2d5a1e" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
+  if (warns.length || tips.length) {
+    const div = document.createElement('div');
+    div.className = 'warnings';
+    div.innerHTML = warns.map(w => `<div class="warning-item">${warnIcon}<span>${w}</span></div>`).join('')
+      + tips.map(t => `<div class="tip-item">${tipIcon}<span>${t}</span></div>`).join('');
+    area.appendChild(div);
+  }
+}
+
+// ===== CHECKLIST =====
+function renderChecklist() {
+  const c = document.getElementById('checklistContainer');
+  c.innerHTML = '';
+
+  // Section 1: Deadlines for selected programs
+  const ids = allScheduledIds();
+  const scheduledProgs = ids.map(id => PROGRAMS.find(p=>p.id===id)).filter(Boolean);
+  const withDeadlines = scheduledProgs.filter(p => p.deadline).sort((a,b) => {
+    const months = {Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8};
+    const parseD = d => { const [m,day] = d.split(' '); return (months[m]||0)*100 + parseInt(day); };
+    return parseD(a.deadline) - parseD(b.deadline);
+  });
+  const withoutDeadlines = scheduledProgs.filter(p => !p.deadline && !p.flexible);
+
+  if (ids.length > 0) {
+    c.innerHTML += '<h3>Deadlines for Your Selections</h3>';
+    if (withDeadlines.length || withoutDeadlines.length) {
+      withDeadlines.forEach(prog => {
+        const key = 'prog-' + prog.id;
+        const done = state.checks.has(key);
+        const div = document.createElement('div');
+        div.className = 'check-item' + (done?' done':'');
+        div.innerHTML = `<input type="checkbox" id="ck-${key}" ${done?'checked':''}>
+          <label for="ck-${key}"><strong>${prog.actionItem || 'Apply'}</strong> &mdash; ${prog.name}</label>
+          <span class="check-deadline">${prog.deadline}</span>`;
+        div.querySelector('input').addEventListener('change', e => {
+          e.target.checked ? state.checks.add(key) : state.checks.delete(key);
+          saveState(); renderChecklist();
+        });
+        c.appendChild(div);
+      });
+      withoutDeadlines.forEach(prog => {
+        const key = 'prog-' + prog.id;
+        const done = state.checks.has(key);
+        const div = document.createElement('div');
+        div.className = 'check-item' + (done?' done':'');
+        div.innerHTML = `<input type="checkbox" id="ck-${key}" ${done?'checked':''}>
+          <label for="ck-${key}"><strong>Check deadline</strong> &mdash; ${prog.name}</label>
+          <span class="check-deadline" style="background:#e2ecf0;color:var(--primary-light)">Check website</span>`;
+        div.querySelector('input').addEventListener('change', e => {
+          e.target.checked ? state.checks.add(key) : state.checks.delete(key);
+          saveState(); renderChecklist();
+        });
+        c.appendChild(div);
+      });
+    } else {
+      const note = document.createElement('div');
+      note.style.cssText = 'font-size:0.8125rem;color:var(--text-secondary);padding:0.5rem 0';
+      note.textContent = 'Your selected programs are all flexible schedule — no fixed deadlines.';
+      c.appendChild(note);
+    }
+  } else {
+    c.innerHTML += '<h3>Deadlines for Your Selections</h3>';
+    const empty = document.createElement('div');
+    empty.style.cssText = 'font-size:0.8125rem;color:var(--text-secondary);padding:0.5rem 0 1.5rem';
+    empty.textContent = 'Add programs to your Summer Plan to see their deadlines here.';
+    c.appendChild(empty);
+  }
+
+  // Section 2: General prep
+  const sep = document.createElement('h3');
+  sep.style.marginTop = '1.5rem';
+  sep.textContent = 'General Prep';
+  c.appendChild(sep);
+  GENERAL_PREP.forEach(item => {
+    const done = state.checks.has(item.key);
+    const div = document.createElement('div');
+    div.className = 'check-item' + (done?' done':'');
+    div.innerHTML = `<input type="checkbox" id="ck-${item.key}" ${done?'checked':''}>
+      <label for="ck-${item.key}">${item.text}</label>`;
+    div.querySelector('input').addEventListener('change', e => {
+      e.target.checked ? state.checks.add(item.key) : state.checks.delete(item.key);
+      saveState(); renderChecklist();
+    });
+    c.appendChild(div);
+  });
+}
+
+// ===== DETAIL PANEL =====
+function openPanel(progId) {
+  const prog = PROGRAMS.find(p=>p.id===progId);
+  if (!prog) return;
+  const scheduled = isScheduled(progId);
+  const validMonths = getValidMonths(prog);
+  const monthLabel = validMonths.map(m=>m.charAt(0).toUpperCase()+m.slice(1)).join(' & ');
+
+  document.getElementById('panelTitle').innerHTML =
+    `${prog.name}${prog.fit==='strong'?'<span class="star-badge"> &#9733;</span>':''}`;
+  document.getElementById('panelCat').textContent = CAT_LABELS[prog.category];
+
+  const notes = JSON.parse(localStorage.getItem('emma-notes') || '{}');
+
+  let body = '';
+
+  if (prog.fit === 'strong') {
+    body += `<div class="panel-section"><div class="panel-fit">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8l3 3 7-7" stroke="#2d5a1e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Strong fit for Emma &mdash; recommended based on age, location, and program quality
+    </div></div>`;
+  }
+
+  body += `<div class="panel-section">
+    <div class="panel-section-title">Details</div>
+    <div class="panel-meta-grid">
+      <div class="panel-meta-item"><div class="panel-meta-label">Location</div><div class="panel-meta-value">${prog.location}</div></div>
+      <div class="panel-meta-item"><div class="panel-meta-label">Duration</div><div class="panel-meta-value">${prog.duration}</div></div>
+      <div class="panel-meta-item"><div class="panel-meta-label">Dates</div><div class="panel-meta-value">${prog.dates}</div></div>
+      <div class="panel-meta-item"><div class="panel-meta-label">Type</div><div class="panel-meta-value">${prog.flexible ? 'Flexible schedule' : 'Fixed dates'}</div></div>
+    </div>
+  </div>`;
+
+  body += `<div class="panel-section">
+    <div class="panel-section-title">About this program</div>
+    <div class="panel-desc">${prog.desc}</div>
+  </div>`;
+
+  body += `<div class="panel-section">
+    <div class="panel-section-title">PERMA Dimensions</div>
+    ${prog.perma.map(p => `<div class="panel-perma-row">
+      <span class="panel-perma-letter">${p}</span>
+      <span class="panel-perma-text">${PERMA_LABELS[p]}</span>
+    </div>`).join('')}
+  </div>`;
+
+  body += `<div class="panel-section">
+    <div class="panel-section-title">Admission Nutrients</div>
+    <div class="panel-tags">
+      ${prog.nutrients.map(n => `<span class="panel-tag">${NUTRIENT_LABELS[n]}</span>`).join('')}
+    </div>
+  </div>`;
+
+  body += `<div class="panel-section panel-notes">
+    <div class="panel-section-title">Notes</div>
+    <textarea id="panelNotes" placeholder="Jot down thoughts, questions, or reminders about this program...">${notes[progId] || ''}</textarea>
+  </div>`;
+
+  document.getElementById('panelBody').innerHTML = body;
+
+  // Notes autosave
+  document.getElementById('panelNotes').addEventListener('input', e => {
+    const allNotes = JSON.parse(localStorage.getItem('emma-notes') || '{}');
+    if (e.target.value.trim()) allNotes[progId] = e.target.value;
+    else delete allNotes[progId];
+    localStorage.setItem('emma-notes', JSON.stringify(allNotes));
+  });
+
+  // Footer
+  let footer = '<div class="panel-footer-row">';
+  if (scheduled) {
+    footer += `<button class="panel-add-btn added" id="panelAddBtn" style="flex:1">In ${monthLabel}</button>`;
+    footer += `<button class="panel-remove-btn" id="panelRemoveBtn" style="flex:1">Remove from plan</button>`;
+  } else {
+    footer += `<button class="panel-add-btn" id="panelAddBtn" style="flex:1">+ Add to ${monthLabel}</button>`;
+  }
+  footer += '</div>';
+  if (prog.url) {
+    footer += `<div class="panel-footer-row"><a href="${prog.url}" target="_blank" class="panel-visit-btn" style="flex:1;justify-content:center">
+      Visit program
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M6 3h7v7M13 3L5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a></div>`;
+  }
+  document.getElementById('panelFooter').innerHTML = footer;
+
+  // Add / Remove buttons
+  const addBtn = document.getElementById('panelAddBtn');
+  const removeBtn = document.getElementById('panelRemoveBtn');
+  if (!scheduled) {
+    addBtn.addEventListener('click', () => {
+      addToBucket(progId, validMonths[0]);
+      openPanel(progId);
+    });
+  }
+  if (removeBtn) {
+    removeBtn.addEventListener('click', () => {
+      removeFromBuckets(progId);
+      saveState(); renderBrowse(); updateScheduleCount();
+      if (document.getElementById('schedule').classList.contains('active')) renderSchedule();
+      toast(`Removed ${prog.name}`);
+      openPanel(progId);
+    });
+  }
+
+  document.getElementById('panelOverlay').classList.add('open');
+  document.getElementById('detailPanel').classList.add('open');
+}
+
+function closePanel() {
+  document.getElementById('panelOverlay').classList.remove('open');
+  document.getElementById('detailPanel').classList.remove('open');
+}
+document.getElementById('panelClose').addEventListener('click', closePanel);
+document.getElementById('panelOverlay').addEventListener('click', closePanel);
+
+// ===== DROP BAR =====
+let currentDragId = null;
+function showDropBar(progId) {
+  currentDragId = progId;
+  const prog = PROGRAMS.find(p=>p.id===progId);
+  const validMonths = prog ? getValidMonths(prog) : ['june','july','august'];
+  ['june','july','august'].forEach(m => {
+    const zone = document.querySelector(`.drop-zone[data-month="${m}"]`);
+    document.getElementById('dz-count-'+m).textContent = state.buckets[m].length;
+    if (validMonths.includes(m)) {
+      zone.classList.remove('disabled');
+    } else {
+      zone.classList.add('disabled');
+    }
+  });
+  // Update labels to show span info
+  if (validMonths.length > 1 && prog && !prog.flexible) {
+    validMonths.forEach(m => {
+      const sub = document.querySelector(`.drop-zone[data-month="${m}"] .drop-zone-sub`);
+      sub.textContent = `Drop here (spans ${validMonths.map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' & ')})`;
+    });
+  } else {
+    document.querySelectorAll('.drop-zone-sub').forEach(s => s.textContent = 'Drop here');
+  }
+  document.getElementById('dropBar').classList.add('visible');
+}
+function hideDropBar() {
+  currentDragId = null;
+  document.getElementById('dropBar').classList.remove('visible');
+  document.querySelectorAll('.drop-zone').forEach(z => { z.classList.remove('drag-hover','disabled'); });
+  document.querySelectorAll('.drop-zone-sub').forEach(s => s.textContent = 'Drop here');
+}
+document.querySelectorAll('.drop-zone').forEach(zone => {
+  zone.addEventListener('dragover', e => {
+    if (zone.classList.contains('disabled')) return;
+    e.preventDefault(); zone.classList.add('drag-hover');
+  });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag-hover'));
+  zone.addEventListener('drop', e => {
+    if (zone.classList.contains('disabled')) return;
+    e.preventDefault();
+    zone.classList.remove('drag-hover');
+    const id = parseInt(e.dataTransfer.getData('text/plain'));
+    const month = zone.dataset.month;
+    const srcMonth = e.dataTransfer.getData('source-month');
+    if (srcMonth) removeFromBuckets(id);
+
+    // Animate: ghost label flies into the drop zone
+    const prog = PROGRAMS.find(p=>p.id===id);
+    if (prog) {
+      const zoneRect = zone.getBoundingClientRect();
+      const ghost = document.createElement('div');
+      ghost.className = 'drop-ghost';
+      ghost.textContent = prog.name;
+      ghost.style.left = e.clientX + 'px';
+      ghost.style.top = e.clientY + 'px';
+      ghost.style.transform = 'translate(-50%,-50%)';
+      document.body.appendChild(ghost);
+      requestAnimationFrame(() => {
+        ghost.style.left = (zoneRect.left + zoneRect.width/2) + 'px';
+        ghost.style.top = (zoneRect.top + zoneRect.height/2) + 'px';
+        ghost.classList.add('flying');
+      });
+      setTimeout(() => ghost.remove(), 500);
+      zone.classList.add('drop-success');
+      setTimeout(() => zone.classList.remove('drop-success'), 500);
+      // Pulse all valid zones for spanning programs
+      const validMonths = getValidMonths(prog);
+      if (validMonths.length > 1) {
+        validMonths.forEach(m => {
+          const z = document.querySelector(`.drop-zone[data-month="${m}"]`);
+          if (z && z !== zone) { z.classList.add('drop-success'); setTimeout(() => z.classList.remove('drop-success'), 500); }
+        });
+      }
+    }
+
+    addToBucket(id, month);
+  });
+});
+
+// ===== INTRO =====
+if (localStorage.getItem('emma-intro-dismissed')) {
+  const ic = document.getElementById('introCard');
+  if (ic) ic.style.display = 'none';
+}
+document.getElementById('introDismiss').addEventListener('click', () => {
+  const ic = document.getElementById('introCard');
+  ic.style.transition = 'opacity 0.25s, transform 0.25s';
+  ic.style.opacity = '0';
+  ic.style.transform = 'translateY(-10px)';
+  setTimeout(() => { ic.style.display = 'none'; }, 250);
+  localStorage.setItem('emma-intro-dismissed', '1');
+});
+
+// ===== RESTORE TOGGLE =====
+document.getElementById('restoreToggle').addEventListener('click', () => {
+  state.showDismissed = !state.showDismissed;
+  renderBrowse();
+});
+
+// ===== INIT =====
+loadState();
+renderBrowse();
+renderChecklist();
+updateScheduleCount();
+</script>
+</body>
+</html>
